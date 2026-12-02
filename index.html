@@ -593,10 +593,10 @@
             </a>
           </li>
           <li class="piece">
-            <div>
-              <div class="canvas art-viaje"></div>
-              <div class="cedula"><b data-i18n="wall.viajeT">Viaje espacial</b><span data-i18n="wall.viaje">La travesía que sigue a PAC-PLANETS</span><small><span data-i18n="wall.viajeTech">Juego · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
-            </div>
+            <a href="#juega" data-game="glim">
+              <div class="canvas art-viaje"><img src="img/muro/glim.jpg" alt="" width="800" height="600" loading="lazy"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="cedula"><b>GLIM</b><span data-i18n="wall.viaje">El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia</span><small><span data-i18n="wall.viajeTech">Juego · 2026</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
+            </a>
           </li>
         </ul>
 
@@ -676,6 +676,10 @@
           <li><button type="button" data-game="upfall" aria-pressed="false">
             <img src="img/muro/upfall.jpg" alt="" width="1000" height="562" loading="lazy">
             <span><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small data-i18n="game.upCtl">Teclado · computadora</small></span>
+          </button></li>
+          <li><button type="button" data-game="glim" aria-pressed="false">
+            <img src="img/muro/glim.jpg" alt="" width="800" height="600" loading="lazy">
+            <span><b>GLIM</b><span data-i18n="wall.viaje">El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia</span><small data-i18n="game.glimCtl">Teclado, control o pantalla táctil · en inglés</small></span>
           </button></li>
         </ul>
         <div class="game-stage" id="game-stage">
@@ -826,7 +830,8 @@
       // Juegos de la sala de juegos. El primero es el que aparece elegido.
       "games": [
         { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html" },
-        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html" }
+        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html" },
+        { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html" }
       ],
       // Ejemplo: { "title": "Nombre de la canción", "url": "https://…", "platform": "Spotify" }
       // "url" también puede ser un archivo del sitio, p. ej. "suena/cancion.mp3".
@@ -906,7 +911,7 @@
           "flor": "Colibrí mecánico que se arma y desarma",
           "spec": "La Tierra vista desde la Luna",
           "viajeT": "Viaje espacial",
-          "viaje": "La travesía que sigue a PAC-PLANETS",
+          "viaje": "El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia",
           "viajeTech": "Juego · 2026"
         },
         "forge": {
@@ -943,6 +948,7 @@
           "pick": "Elige un juego",
           "pacCtl": "Teclado, control o pantalla táctil",
           "upCtl": "Teclado · computadora",
+          "glimCtl": "Teclado, control o pantalla táctil · en inglés",
           "newTab": "Abrir en pestaña nueva",
           "stop": "Cerrar juego",
           "frame": "Juego",
@@ -1046,7 +1052,7 @@
           "flor": "A mechanical hummingbird that comes apart",
           "spec": "Earth seen from the Moon",
           "viajeT": "Space voyage",
-          "viaje": "The journey that follows PAC-PLANETS",
+          "viaje": "The travelling Pac-Man: six tiny worlds racing through the galaxy",
           "viajeTech": "Game · 2026"
         },
         "forge": {
@@ -1083,6 +1089,7 @@
           "pick": "Choose a game",
           "pacCtl": "Keyboard, gamepad or touch screen",
           "upCtl": "Keyboard · computer",
+          "glimCtl": "Keyboard, gamepad or touch screen · in English",
           "newTab": "Open in a new tab",
           "stop": "Close game",
           "frame": "Game",
