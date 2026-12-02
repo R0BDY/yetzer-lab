@@ -373,6 +373,20 @@
     .song-list .platform { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
 
     /* Juega */
+    /* Selector de juegos: cada juego es un cuadro pequeño */
+    .game-pick { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .game-pick button {
+      width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center;
+      padding: 10px; text-align: left; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .game-pick button:hover { border-color: var(--text); }
+    .game-pick button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+    .game-pick img { width: 112px; aspect-ratio: 4 / 3; height: auto; max-width: 100%; object-fit: cover; display: block; border: 5px solid var(--text); }
+    .game-pick b { font-style: normal; display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.15; }
+    .game-pick span { display: block; font-size: .9rem; font-style: italic; color: var(--text-muted); }
+    .game-pick small { font-style: normal; display: block; margin-top: 4px; font-family: var(--font-mono); font-size: .68rem; color: var(--text-muted); }
     .game-stage {
       position: relative; margin-top: 36px;
       height: min(78vh, 720px);
@@ -552,16 +566,16 @@
         <div class="section-label"><h2 data-i18n="home.wall">El muro del recibidor</h2><span data-i18n="home.wallNote">Proyectos con su cédula</span></div>
         <ul class="wall">
           <li class="piece wide">
-            <a href="#juega">
+            <a href="#juega" data-game="pac">
               <div class="canvas art-pac"><img src="img/muro/pac-planets.jpg" alt="" width="928" height="697" loading="lazy"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
               <div class="cedula"><b>PAC-PLANETS</b><span data-i18n="wall.pac">Laberinto entre planetas</span><small><span data-i18n="wall.pacTech">Juego · navegador</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
             </a>
           </li>
           <li class="piece">
-            <div>
-              <div class="canvas art-race"><img src="img/muro/upfall.jpg" alt="" width="1000" height="562" loading="lazy"></div>
-              <div class="cedula"><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small><span>WebGL · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
-            </div>
+            <a href="#juega" data-game="upfall">
+              <div class="canvas art-race"><img src="img/muro/upfall.jpg" alt="" width="1000" height="562" loading="lazy"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="cedula"><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small><span>WebGL · 2026</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
+            </a>
           </li>
           <li class="piece tall">
             <div>
@@ -651,8 +665,18 @@
           <h1 data-i18n="nav.juega">Juega</h1>
           <p data-i18n="cards.juega">Juegos para el navegador, sin instalar nada.</p>
         </div>
+        <ul class="game-pick" id="game-pick" data-i18n-attr="aria-label:game.pick" aria-label="Elige un juego">
+          <li><button type="button" data-game="pac" aria-pressed="true">
+            <img src="img/muro/pac-planets.jpg" alt="" width="928" height="697" loading="lazy">
+            <span><b>PAC-PLANETS</b><span data-i18n="wall.pac">Laberinto entre planetas</span><small data-i18n="game.pacCtl">Teclado, control o pantalla táctil</small></span>
+          </button></li>
+          <li><button type="button" data-game="upfall" aria-pressed="false">
+            <img src="img/muro/upfall.jpg" alt="" width="1000" height="562" loading="lazy">
+            <span><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small data-i18n="game.upCtl">Teclado · computadora</small></span>
+          </button></li>
+        </ul>
         <div class="game-stage" id="game-stage">
-          <button class="btn btn-primary" id="game-start" type="button" data-i18n="game.start">Jugar PAC-PLANETS</button>
+          <button class="btn btn-primary" id="game-start" type="button">Jugar PAC-PLANETS</button>
           <p class="game-loading" id="game-loading" role="status"></p>
         </div>
         <div class="game-bar">
@@ -778,7 +802,11 @@
       "formspree": { "contact": "TU_ID_DE_FORMSPREE", "newsletter": "TU_ID_DE_FORMSPREE" },
       // Enlace para aportar (PayPal, Ko-fi, Mercado Pago…), con https://. Vacío = aún no activo.
       "donateUrl": "",
-      "gameUrl": "juegos/pacman/index.html",
+      // Juegos de la sala de juegos. El primero es el que aparece elegido.
+      "games": [
+        { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html" },
+        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html" }
+      ],
       // Ejemplo: { "title": "Nombre de la canción", "url": "https://…", "platform": "Spotify" }
       // "url" también puede ser un archivo del sitio, p. ej. "suena/cancion.mp3".
       "songs": [],
@@ -877,10 +905,13 @@
           "empty": "Aquí aparecerán los enlaces a las canciones. Muy pronto."
         },
         "game": {
-          "start": "Jugar PAC-PLANETS",
+          "start": "Jugar",
+          "pick": "Elige un juego",
+          "pacCtl": "Teclado, control o pantalla táctil",
+          "upCtl": "Teclado · computadora",
           "newTab": "Abrir en pestaña nueva",
           "stop": "Cerrar juego",
-          "frame": "Juego PAC-PLANETS",
+          "frame": "Juego",
           "loading": "Cargando el juego…",
           "missing": "El juego todavía no está disponible. Vuelve pronto."
         },
@@ -1001,10 +1032,13 @@
           "empty": "Links to the songs will appear here. Very soon."
         },
         "game": {
-          "start": "Play PAC-PLANETS",
+          "start": "Play",
+          "pick": "Choose a game",
+          "pacCtl": "Keyboard, gamepad or touch screen",
+          "upCtl": "Keyboard · computer",
           "newTab": "Open in a new tab",
           "stop": "Close game",
-          "frame": "PAC-PLANETS game",
+          "frame": "Game",
           "loading": "Loading the game…",
           "missing": "The game isn't available yet. Check back soon."
         },
@@ -1092,7 +1126,7 @@
       });
       langBtn.setAttribute('aria-label', t('ui.toLang'));
       var frame = gameStage.querySelector('iframe');
-      if (frame) frame.title = t('game.frame');
+      updateGameLabels();
       updateThemeLabel();
       updateMenuLabel();
       updateTitle();
@@ -1285,7 +1319,25 @@
 
     var gameNewTab = document.getElementById('game-newtab');
     var gameLoading = document.getElementById('game-loading');
-    gameNewTab.href = CONFIG.gameUrl;
+    var gamePick = document.getElementById('game-pick');
+    var game = CONFIG.games[0];
+    function updateGameLabels() {
+      gameStart.textContent = t('game.start') + ' ' + game.name;
+      var frame = gameStage.querySelector('iframe');
+      if (frame) frame.title = t('game.frame') + ' ' + game.name;
+    }
+    function selectGame(id) {
+      var next = CONFIG.games.filter(function (g) { return g.id === id; })[0];
+      if (!next) return;
+      if (next !== game) stopGame();
+      game = next;
+      gameNewTab.href = game.url;
+      gamePick.querySelectorAll('[data-game]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-game') === id));
+      });
+      updateGameLabels();
+    }
+    gameNewTab.href = game.url;
 
     // Aviso "Cargando…" dentro del escenario mientras baja el juego (810 KB).
     // Lleva data-i18n mientras está visible para traducirse con el idioma.
@@ -1312,8 +1364,8 @@
     function mountGame(showNow) {
       if (currentView !== 'juega' || gameStage.querySelector('iframe')) return;
       var frame = document.createElement('iframe');
-      frame.src = CONFIG.gameUrl;
-      frame.title = t('game.frame');
+      frame.src = game.url;
+      frame.title = t('game.frame') + ' ' + game.name;
       frame.setAttribute('allow', 'fullscreen; autoplay; gamepad');
       if (showNow) setLoading(false);
       else {
@@ -1357,7 +1409,7 @@
       // Respuesta inmediata al clic: el botón deja su lugar al aviso "Cargando…".
       gameStart.hidden = true;
       setLoading(true);
-      fetch(CONFIG.gameUrl, { method: 'HEAD' })
+      fetch(game.url, { method: 'HEAD' })
         .then(function (res) {
           // Solo "no existe" cuenta como juego no disponible.
           if (res.status === 404 || res.status === 410) {
@@ -1370,6 +1422,14 @@
 
     /* ---------- Eventos ---------- */
     gameStart.addEventListener('click', startGame);
+    gamePick.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-game]') : null;
+      if (b) selectGame(b.getAttribute('data-game'));
+    });
+    // Un cuadro del muro con data-game abre la sala de juegos con ese juego elegido.
+    document.querySelectorAll('a[data-game]').forEach(function (a) {
+      a.addEventListener('click', function () { selectGame(a.getAttribute('data-game')); });
+    });
     gameStop.addEventListener('click', function () { stopGame(); gameStart.focus(); });
     // Al abrir el juego en otra pestaña se cierra la copia de esta página: dos
     // copias abiertas comparten el progreso guardado y una pisaría a la otra.
