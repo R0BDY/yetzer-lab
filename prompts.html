@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompts de origen · Yetzer Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23f3f2ec' stroke='%2322261f' stroke-width='1.5'/%3E%3Cpath d='M9 26V14l8-6 8 6v12z' fill='none' stroke='%2322261f' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='14' y='17' width='6' height='9' fill='%238fae9c'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('yl-theme');
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f3f2ec; --bg-soft: #e9e8df; --surface: #fbfaf6; --border: #d3d3c7;
+      --text: #22261f; --text-muted: #5b6056;
+      --accent: #2f5a46; --on-accent: #f6f5ef; --brass: #86692f; --focus: #2f5a46;
+      --font: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-display: "Libre Caslon Display", "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+      --font-mono: "DM Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #141915; --bg-soft: #1a201b; --surface: #1d241f; --border: #2e3830;
+      --text: #e9e8de; --text-muted: #a4ab9d;
+      --accent: #9fc7af; --on-accent: #132019; --brass: #c9a866; --focus: #bbdac7;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 1.02rem; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); }
+    .bar { display: flex; align-items: center; gap: 10px; min-height: 68px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px; margin-right: auto;
+      color: var(--text); text-decoration: none;
+      font-family: var(--font-display); font-size: 1.4rem; white-space: nowrap;
+    }
+    .brand-mark { width: 34px; height: 34px; flex: none; color: var(--text); }
+    .pill {
+      height: 36px; border: 1px solid var(--border); border-radius: 0;
+      background: transparent; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pill:hover { border-color: var(--text); }
+    #theme-btn { width: 36px; padding: 0; }
+    #theme-btn svg { width: 17px; height: 17px; }
+    #theme-btn .sun { display: none; }
+    :root[data-theme="dark"] #theme-btn .sun { display: block; }
+    :root[data-theme="dark"] #theme-btn .moon { display: none; }
+    #lang-btn { padding: 0 10px; gap: 5px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; }
+    #lang-btn span { color: var(--text-muted); }
+    #lang-btn span.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
+      .bar { gap: 8px; }
+      .brand { font-size: 1.2rem; gap: 8px; }
+      .brand-mark { width: 28px; height: 28px; }
+      #lang-btn { padding: 0 8px; }
+    }
+    main { flex: 1; padding: 48px 0 80px; }
+    h1 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.02; letter-spacing: -.015em; }
+    h2 {
+      margin: 40px 0 8px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-family: var(--font-display); font-weight: 400; font-size: 1.45rem;
+    }
+    p, li { color: var(--text-muted); }
+    .updated { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+    .back { display: inline-block; margin-bottom: 28px; font-family: var(--font-mono); font-size: .8rem; }
+    .draft {
+      margin: 24px 0 0; padding: 14px 18px; border: 1px dashed var(--brass);
+      background: var(--bg-soft); color: var(--text); font-style: italic;
+    }
+    .lead { font-size: 1.08rem; color: var(--text); }
+    .prompt { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .prompt h2 { margin: 0 0 4px; padding: 0; border: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .04em; color: var(--brass); }
+    .prompt p { margin: 0 0 10px; }
+    details { margin: 6px 0 10px; }
+    summary { cursor: pointer; font-family: var(--font-mono); font-size: .85rem; color: var(--accent); }
+    pre { margin: 10px 0 0; max-height: 60vh; overflow: auto; padding: 16px; background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: .78rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: .8rem; }
+    .note { margin-top: 40px; font-style: italic; }
+    footer { border-top: 1px solid var(--text); padding: 24px 0; color: var(--text-muted); font-family: var(--font-mono); font-size: .75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Yetzer Lab">
+        <svg class="brand-mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="17" cy="17" r="16"/><path d="M9 26V14l8-6 8 6v12z" stroke-linejoin="round"/><path d="M14 26v-8h6v8"/></svg><span>Yetzer Lab</span>
+      </a>
+      <button class="pill" id="lang-btn" type="button" aria-label="ES / EN — Cambiar idioma a inglés">
+        <span data-lang="es" class="on">ES</span><span aria-hidden="true">/</span><span data-lang="en">EN</span>
+      </button>
+      <button class="pill" id="theme-btn" type="button" aria-label="Cambiar a tema claro">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <a class="back" href="index.html#forja" data-i18n="back">← Volver a la Forja</a>
+      <h1 data-i18n="title">Prompts de origen</h1>
+      <p class="lead" data-i18n="lead">Cada proyecto del taller termina con un prompt escrito para que otra IA, empezando desde cero, pueda rehacerlo o continuarlo. Aquí están, con su fecha. Se les quitaron las rutas de la computadora y los datos personales; lo demás va tal cual.</p>
+      <article class="prompt">
+        <h2>Yetzer Lab</h2>
+        <p class="meta"><span data-i18n="p0t">Sitio · HTML, CSS y JS</span><span>ES</span><span data-i18n="p0f">14 nov 2026</span></p>
+        <p data-i18n="p0d">El primer encargo: el sitio estático con sus ocho cuartos.</p>
+        <details data-src="prompts/yetzer-lab-sitio.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/yetzer-lab-sitio.md" download><span data-i18n="dl">Descargar</span> · 1 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>UPFALL</h2>
+        <p class="meta"><span data-i18n="p1t">Juego · WebGL</span><span>EN</span><span data-i18n="p1f">28 nov 2026</span></p>
+        <p data-i18n="p1d">Carrera de naves antigravedad con caídas y loops. Brief v3.</p>
+        <details data-src="prompts/upfall-brief-v3.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/upfall-brief-v3.md" download><span data-i18n="dl">Descargar</span> · 58 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>Florisuga mellivora</h2>
+        <p class="meta"><span data-i18n="p2t">Estudio 3D</span><span>EN</span><span data-i18n="p2f">28 nov 2026</span></p>
+        <p data-i18n="p2d">El colibrí mecánico que se arma y desarma. Brief v2.</p>
+        <details data-src="prompts/florisuga-mechanica-brief-v2.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/florisuga-mechanica-brief-v2.md" download><span data-i18n="dl">Descargar</span> · 109 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>SPEC · Earth from Moon</h2>
+        <p class="meta"><span data-i18n="p3t">Simulador 3D</span><span>ES</span><span data-i18n="p3f">28 nov 2026</span></p>
+        <p data-i18n="p3d">La Tierra vista desde la Luna. Prompt de relevo v2, cuando ya quedó unida al simulador.</p>
+        <details data-src="prompts/earth-from-moon-relevo-v2.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/earth-from-moon-relevo-v2.md" download><span data-i18n="dl">Descargar</span> · 15 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>El Sistema Solar en la Vía Láctea</h2>
+        <p class="meta"><span data-i18n="p4t">Simulador 3D</span><span>ES</span><span data-i18n="p4f">2 dic 2026</span></p>
+        <p data-i18n="p4d">El viaje de cinco paradas, de la Tierra a la galaxia. Prompt de relevo v1.</p>
+        <details data-src="prompts/sistema-solar-relevo-v1.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/sistema-solar-relevo-v1.md" download><span data-i18n="dl">Descargar</span> · 9 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>GLIM · el viaje</h2>
+        <p class="meta"><span data-i18n="p5t">Juego · Three.js</span><span>EN</span><span data-i18n="p5f">2 dic 2026</span></p>
+        <p data-i18n="p5d">El Pac-Man que viaja: seis planetas diminutos en un sistema que cruza la galaxia.</p>
+        <details data-src="prompts/glim-viaje-brief.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/glim-viaje-brief.md" download><span data-i18n="dl">Descargar</span> · 91 KB</a></p>
+      </article>
+      <article class="prompt">
+        <h2>Chamaeleo Mechanica</h2>
+        <p class="meta"><span data-i18n="p6t">Estudio 3D</span><span>ES · EN</span><span data-i18n="p6f">2 dic 2026</span></p>
+        <p data-i18n="p6d">Un camaleón mecánico, estudio anatómico. Brief v2, en español y en inglés.</p>
+        <details data-src="prompts/chamaeleo-mechanica-v2-es.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
+        <p class="links"><a href="prompts/chamaeleo-mechanica-v2-es.md" download>ES · 75 KB</a><a href="prompts/chamaeleo-mechanica-v2-en.md" download>EN · 64 KB</a></p>
+      </article>
+      <p class="note" data-i18n="note">Algunos están en inglés porque así se escribieron para el modelo que los iba a leer.</p>
+    </div>
+  </main>
+
+  <footer><div class="wrap">© <span id="year">2026</span> Yetzer Lab</div></footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var I18N = {
+      "es": {
+        "doc": "Prompts de origen · Yetzer Lab",
+        "toLight": "Cambiar a tema claro",
+        "toDark": "Cambiar a tema oscuro",
+        "toLang": "ES / EN — Cambiar idioma a inglés",
+        "back": "← Volver a la Forja",
+        "title": "Prompts de origen",
+        "lead": "Cada proyecto del taller termina con un prompt escrito para que otra IA, empezando desde cero, pueda rehacerlo o continuarlo. Aquí están, con su fecha. Se les quitaron las rutas de la computadora y los datos personales; lo demás va tal cual.",
+        "read": "Leer el prompt",
+        "dl": "Descargar",
+        "loading": "Cargando…",
+        "fail": "No se pudo cargar aquí. Usa el enlace para descargarlo.",
+        "note": "Algunos están en inglés porque así se escribieron para el modelo que los iba a leer.",
+        "p0d": "El primer encargo: el sitio estático con sus ocho cuartos.",
+        "p0t": "Sitio · HTML, CSS y JS",
+        "p0f": "14 nov 2026",
+        "p1d": "Carrera de naves antigravedad con caídas y loops. Brief v3.",
+        "p1t": "Juego · WebGL",
+        "p1f": "28 nov 2026",
+        "p2d": "El colibrí mecánico que se arma y desarma. Brief v2.",
+        "p2t": "Estudio 3D",
+        "p2f": "28 nov 2026",
+        "p3d": "La Tierra vista desde la Luna. Prompt de relevo v2, cuando ya quedó unida al simulador.",
+        "p3t": "Simulador 3D",
+        "p3f": "28 nov 2026",
+        "p4d": "El viaje de cinco paradas, de la Tierra a la galaxia. Prompt de relevo v1.",
+        "p4t": "Simulador 3D",
+        "p4f": "2 dic 2026",
+        "p5d": "El Pac-Man que viaja: seis planetas diminutos en un sistema que cruza la galaxia.",
+        "p5t": "Juego · Three.js",
+        "p5f": "2 dic 2026",
+        "p6d": "Un camaleón mecánico, estudio anatómico. Brief v2, en español y en inglés.",
+        "p6t": "Estudio 3D",
+        "p6f": "2 dic 2026"
+      },
+      "en": {
+        "doc": "Origin prompts · Yetzer Lab",
+        "toLight": "Switch to light theme",
+        "toDark": "Switch to dark theme",
+        "toLang": "ES / EN — Switch language to Spanish",
+        "back": "← Back to the Forge",
+        "title": "Origin prompts",
+        "lead": "Every project in the workshop ends with a prompt written so that another AI, starting from scratch, can rebuild or continue it. Here they are, with their dates. Local paths and personal details were removed; the rest is as written.",
+        "read": "Read the prompt",
+        "dl": "Download",
+        "loading": "Loading…",
+        "fail": "It could not load here. Use the link to download it.",
+        "note": "Some are in English because that is how they were written for the model that would read them.",
+        "p0d": "The first request: the static site with its eight rooms.",
+        "p0t": "Site · HTML, CSS and JS",
+        "p0f": "14 Nov 2026",
+        "p1d": "Anti-gravity ship racing with drops and loops. Brief v3.",
+        "p1t": "Game · WebGL",
+        "p1f": "28 Nov 2026",
+        "p2d": "The mechanical hummingbird that comes apart. Brief v2.",
+        "p2t": "3D study",
+        "p2f": "28 Nov 2026",
+        "p3d": "Earth seen from the Moon. Handoff prompt v2, after it joined the simulator.",
+        "p3t": "3D simulator",
+        "p3f": "28 Nov 2026",
+        "p4d": "The five-stop journey from Earth to the galaxy. Handoff prompt v1.",
+        "p4t": "3D simulator",
+        "p4f": "2 Dec 2026",
+        "p5d": "The travelling Pac-Man: six tiny planets in a system racing through the galaxy.",
+        "p5t": "Game · Three.js",
+        "p5f": "2 Dec 2026",
+        "p6d": "A mechanical chameleon, an anatomical study. Brief v2, in Spanish and English.",
+        "p6t": "3D study",
+        "p6f": "2 Dec 2026"
+      }
+    };
+
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme-btn');
+    var langBtn = document.getElementById('lang-btn');
+    var lang = 'es';
+
+    function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function t(key) {
+      var node = I18N[lang];
+      key.split('.').forEach(function (part) { node = node == null ? node : node[part]; });
+      return typeof node === 'string' ? node : null;
+    }
+    function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+    function apply() {
+      root.lang = lang;
+      document.title = t('doc');
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var text = t(el.getAttribute('data-i18n'));
+        if (text !== null) el.textContent = text;
+      });
+      langBtn.querySelectorAll('[data-lang]').forEach(function (s) {
+        s.classList.toggle('on', s.getAttribute('data-lang') === lang);
+      });
+      langBtn.setAttribute('aria-label', t('toLang'));
+      themeBtn.setAttribute('aria-label', t(theme() === 'dark' ? 'toLight' : 'toDark'));
+    }
+
+    langBtn.addEventListener('click', function () {
+      lang = lang === 'es' ? 'en' : 'es';
+      store('yl-lang', lang);
+      apply();
+    });
+    themeBtn.addEventListener('click', function () {
+      var next = theme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      store('yl-theme', next);
+      apply();
+    });
+
+    document.querySelectorAll('details[data-src]').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open || d.dataset.done) return;
+        d.dataset.done = '1';
+        var pre = d.querySelector('pre');
+        pre.textContent = t('loading');
+        fetch(d.getAttribute('data-src')).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (txt) { pre.textContent = txt; })
+          .catch(function () { pre.textContent = t('fail'); delete d.dataset.done; });
+      });
+    });
+
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    var saved = read('yl-lang');
+    lang = saved && I18N[saved] ? saved : 'es';
+    apply();
+  })();
+  </script>
+</body>
+</html>
