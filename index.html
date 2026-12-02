@@ -263,6 +263,7 @@
       transition: transform .25s ease;
     }
     .piece.tall .canvas { aspect-ratio: 3 / 4; }
+    .canvas img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); object-fit: cover; display: block; }
     .canvas .act {
       position: absolute; left: 14px; bottom: 14px;
       font-family: var(--font-mono); font-size: .72rem;
@@ -552,13 +553,13 @@
         <ul class="wall">
           <li class="piece wide">
             <a href="#juega">
-              <div class="canvas art-pac"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="canvas art-pac"><img src="img/muro/pac-planets.jpg" alt="" width="928" height="697" loading="lazy"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
               <div class="cedula"><b>PAC-PLANETS</b><span data-i18n="wall.pac">Laberinto entre planetas</span><small><span data-i18n="wall.pacTech">Juego · navegador</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
             </a>
           </li>
           <li class="piece">
             <div>
-              <div class="canvas art-race"></div>
+              <div class="canvas art-race"><img src="img/muro/upfall.jpg" alt="" width="1000" height="562" loading="lazy"></div>
               <div class="cedula"><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small><span>WebGL · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
             </div>
           </li>
@@ -570,7 +571,7 @@
           </li>
           <li class="piece">
             <div>
-              <div class="canvas art-spec"></div>
+              <div class="canvas art-spec"><img src="img/muro/spec.jpg" alt="" width="1000" height="562" loading="lazy"></div>
               <div class="cedula"><b>SPEC</b><span data-i18n="wall.spec">La Tierra vista desde la Luna</span><small><span>3D · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
             </div>
           </li>
