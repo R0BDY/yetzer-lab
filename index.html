@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,80 +10,86 @@
   <meta property="og:title" content="Yetzer Lab">
   <meta property="og:description" content="Un taller para expresar, sonar, compartir, jugar y forjar.">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffc9a3'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%231a1206'%3EY%3C/text%3E%3C/svg%3E">
-  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23f3f2ec' stroke='%2322261f' stroke-width='1.5'/%3E%3Cpath d='M9 26V14l8-6 8 6v12z' fill='none' stroke='%2322261f' stroke-width='1.8' stroke-linejoin='round'/%3E%3Crect x='14' y='17' width='6' height='9' fill='%238fae9c'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
   <script>
     // Aplica el tema guardado antes de pintar, para evitar parpadeo.
     (function () {
       try {
         var t = localStorage.getItem('yl-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
   <style>
-    /* ---------- Tokens ---------- */
+    /* Casa Yetzer · dirección "Gabinete": porcelana, vidrio celadón y latón.
+       El sitio es una casa: la portada es la fachada y el recibidor; los
+       proyectos cuelgan como cuadros con su cédula; cada sección es un cuarto. */
     :root {
-      --bg: #070d1f;
-      --bg-soft: #0d1630;
-      --surface: #111c3a;
-      --border: #24325c;
-      --field-border: #6f7fb0;
-      --text: #ffffff;
-      --text-muted: #b9c2dc;
-      --accent: #ffc9a3;        /* durazno pastel */
-      --accent-strong: #ffb380;
-      --on-accent: #1a1206;
-      --focus: #ffe0c7;
-      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-      color-scheme: dark;
-      --radius: 16px;
-      --header-h: 64px;
-      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    }
-    :root[data-theme="light"] {
-      --bg: #fbf6f0;
-      --bg-soft: #f4ebe1;
-      --surface: #ffffff;
-      --border: #e4d6c6;
-      --field-border: #8a7460;
-      --text: #0b1430;
-      --text-muted: #4a5573;
-      --accent: #a8501c;        /* el mismo tono cálido, oscurecido para contraste */
-      --accent-strong: #8c3f12;
-      --on-accent: #ffffff;
-      --focus: #a8501c;
-      --shadow: 0 10px 30px rgba(11, 20, 48, .10);
+      --bg: #f3f2ec;            /* porcelana */
+      --bg-soft: #e9e8df;
+      --surface: #fbfaf6;
+      --border: #d3d3c7;
+      --field-border: #858a7c;
+      --text: #22261f;
+      --text-muted: #5b6056;
+      --accent: #2f5a46;        /* vidrio celadón, oscurecido para texto */
+      --accent-strong: #24473a;
+      --on-accent: #f6f5ef;
+      --brass: #86692f;         /* latón */
+      --glass: #8fae9c;
+      --focus: #2f5a46;
+      --shadow: 0 18px 40px -22px rgba(34, 38, 31, .45);
       color-scheme: light;
+      --header-h: 68px;
+      --font: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-display: "Libre Caslon Display", "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+      --font-mono: "DM Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    }
+    :root[data-theme="dark"] {
+      --bg: #141915;            /* la casa de noche */
+      --bg-soft: #1a201b;
+      --surface: #1d241f;
+      --border: #2e3830;
+      --field-border: #6e796b;
+      --text: #e9e8de;
+      --text-muted: #a4ab9d;
+      --accent: #9fc7af;
+      --accent-strong: #bbdac7;
+      --on-accent: #132019;
+      --brass: #c9a866;
+      --glass: #8fb8a1;
+      --focus: #bbdac7;
+      --shadow: 0 18px 40px -22px rgba(0, 0, 0, .8);
+      color-scheme: dark;
     }
 
     /* ---------- Base ---------- */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-padding-top: calc(var(--header-h) + 16px); }
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 1rem;
-      line-height: 1.6;
+      margin: 0; min-height: 100vh;
+      display: flex; flex-direction: column;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 1.02rem; line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); }
+    a { color: var(--accent); text-underline-offset: 3px; }
     button { font: inherit; color: inherit; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
     [hidden] { display: none !important; }
-    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .skip {
       position: absolute; left: 12px; top: -60px; z-index: 100;
       background: var(--accent); color: var(--on-accent);
-      padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600;
+      padding: 8px 14px; text-decoration: none; font-family: var(--font-mono); font-size: .85rem;
     }
     .skip:focus { top: 12px; }
+    .mono, .plate, .label { font-family: var(--font-mono); }
 
     /* ---------- Encabezado ---------- */
     .site-header {
@@ -91,52 +97,49 @@
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
-    .bar {
-      display: flex; align-items: center; gap: 16px;
-      min-height: var(--header-h);
-    }
+    .bar { display: flex; align-items: center; gap: 18px; min-height: var(--header-h); }
     .brand {
-      display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center; gap: 12px;
       color: var(--text); text-decoration: none;
-      font-family: var(--font-display); font-size: 1.25rem; font-weight: 700;
-      letter-spacing: .01em; white-space: nowrap;
+      font-family: var(--font-display); font-size: 1.4rem; white-space: nowrap;
     }
-    .brand-mark {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--accent); color: var(--on-accent);
-      display: grid; place-items: center;
-      font-size: .95rem; font-weight: 700;
+    .brand-mark { width: 34px; height: 34px; flex: none; color: var(--text); }
+    .brand-motto {
+      font-style: italic; font-size: .9rem; color: var(--text-muted);
+      padding-left: 16px; border-left: 1px solid var(--border); white-space: nowrap;
     }
     .nav { margin-left: auto; min-width: 0; }
-    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px 14px; }
     .nav a {
-      display: block; padding: 8px 10px; border-radius: 8px;
+      display: block; padding: 6px 0;
       color: var(--text-muted); text-decoration: none;
-      font-size: .93rem; white-space: nowrap;
-      transition: color .15s ease, background-color .15s ease;
+      font-family: var(--font-mono); font-size: .8rem; white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
     }
-    .nav a:hover { color: var(--text); background: var(--bg-soft); }
-    .nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    .nav a:hover { color: var(--text); }
+    .nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--brass); }
     .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .icon-btn, .lang-btn, .menu-btn {
-      height: 38px; border: 1px solid var(--border); border-radius: 999px;
+      height: 36px; border: 1px solid var(--border); border-radius: 0;
       background: transparent; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       transition: border-color .15s ease, background-color .15s ease;
     }
-    .icon-btn:hover, .lang-btn:hover, .menu-btn:hover { border-color: var(--accent); background: var(--bg-soft); }
-    .icon-btn, .menu-btn { width: 38px; padding: 0; }
-    .icon-btn svg, .menu-btn svg { width: 18px; height: 18px; }
-    .icon-btn .moon { display: none; }
-    :root[data-theme="light"] .icon-btn .sun { display: none; }
-    :root[data-theme="light"] .icon-btn .moon { display: block; }
-    .lang-btn { padding: 0 12px; gap: 6px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
-    .lang-btn span { color: var(--text-muted); font-weight: 400; }
-    .lang-btn span.on { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-    .lang-btn .sep { font-weight: 400; opacity: .6; }
+    .icon-btn:hover, .lang-btn:hover, .menu-btn:hover { border-color: var(--text); }
+    .icon-btn, .menu-btn { width: 36px; padding: 0; }
+    .icon-btn svg, .menu-btn svg { width: 17px; height: 17px; }
+    .icon-btn .sun { display: none; }
+    :root[data-theme="dark"] .icon-btn .sun { display: block; }
+    :root[data-theme="dark"] .icon-btn .moon { display: none; }
+    .lang-btn { padding: 0 10px; gap: 5px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; }
+    .lang-btn span { color: var(--text-muted); }
+    .lang-btn span.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
+    .lang-btn .sep { opacity: .6; }
     .menu-btn { display: none; }
 
-    @media (max-width: 68em) {
+    @media (max-width: 78em) { .brand-motto { display: none; } }
+    @media (max-width: 66em) {
       .menu-btn { display: inline-flex; }
       .controls { margin-left: auto; }
       .nav {
@@ -150,174 +153,281 @@
         overflow-y: auto; overscroll-behavior: contain;
       }
       .nav.open { display: block; }
-      .nav ul { flex-direction: column; gap: 0; padding: 8px 20px 16px; }
-      .nav a { padding: 12px 8px; font-size: 1rem; }
+      .nav ul { flex-direction: column; gap: 0; padding: 8px 24px 18px; }
+      .nav a { padding: 12px 0; font-size: .95rem; border-bottom: 1px solid var(--border); }
+      .nav a[aria-current="page"] { border-bottom-color: var(--brass); }
     }
-    @media (max-width: 400px) {
-      .wrap { padding: 0 14px; }
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
       .bar { gap: 8px; }
       .controls { gap: 6px; }
-      .brand { font-size: 1.1rem; gap: 8px; }
-      .lang-btn { padding: 0 9px; }
-      .nav ul { padding: 8px 14px 16px; }
+      .brand { font-size: 1.2rem; gap: 8px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .lang-btn { padding: 0 8px; }
+      .nav ul { padding: 8px 16px 16px; }
     }
 
     /* ---------- Vistas ---------- */
     main { flex: 1; }
-    .view { padding: 56px 0 72px; }
+    .view { padding: 48px 0 80px; }
     main:focus, .view:focus { outline: none; }
 
-    /* ---------- Inicio ---------- */
-    .hero { padding: 40px 0 8px; max-width: 720px; }
-    .eyebrow {
-      display: inline-block; margin: 0 0 18px;
-      color: var(--accent); font-size: .8rem; font-weight: 700;
-      letter-spacing: .16em; text-transform: uppercase;
+    /* Etiqueta de lámina: "SALA — Cocina" */
+    .plate {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 22px;
+      font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .plate b { font-weight: 500; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); padding: 3px 8px; }
+    .plate::after { content: ""; flex: 0 0 28px; height: 1px; background: currentColor; order: 1; }
+    .plate span { order: 2; }
+
+    /* ---------- Inicio: fachada ---------- */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px; align-items: center; padding: 16px 0 8px;
     }
     .hero h1 {
-      margin: 0 0 18px;
-      font-family: var(--font-display);
-      font-size: clamp(2.6rem, 8vw, 4.75rem);
-      line-height: 1.02; letter-spacing: -.01em;
+      margin: 0 0 22px;
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(3.4rem, 8.6vw, 7.4rem);
+      line-height: .9; letter-spacing: -.02em;
     }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .lead { margin: 0 0 30px; color: var(--text-muted); font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 56ch; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero h1 em { display: block; font-family: var(--font); font-style: italic; letter-spacing: -.035em; }
+    .lead { margin: 0 0 18px; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45; max-width: 30ch; }
+    .rule { width: 40px; height: 1px; background: var(--text-muted); margin: 0 0 16px; border: 0; }
+    .note { margin: 0 0 26px; color: var(--text-muted); font-size: .95rem; max-width: 40ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 46px; padding: 0 22px; border-radius: 999px;
-      border: 1px solid var(--accent);
-      font-weight: 600; text-decoration: none; cursor: pointer;
-      transition: background-color .15s ease, color .15s ease, transform .15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 22px;
+      border: 1px solid var(--text); border-radius: 0;
+      font-family: var(--font-mono); font-size: .85rem; letter-spacing: .02em;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: var(--on-accent); }
-    .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
-    .btn-ghost { background: transparent; color: var(--accent); }
-    .btn-ghost:hover { background: var(--bg-soft); }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: transparent; border-bottom-color: var(--text); padding: 0 2px; min-height: 40px; }
+    .btn-ghost:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .section-title {
-      margin: 64px 0 20px;
-      font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-      color: var(--text-muted);
+    .fig { margin: 0; min-width: 0; }
+    .fig svg { display: block; width: 100%; height: auto; max-width: 100%; }
+    .fig figcaption { text-align: center; font-style: italic; font-size: .85rem; color: var(--text-muted); margin-top: 4px; }
+    .fig figcaption .mono { font-style: normal; font-size: .7rem; margin-right: 8px; }
+    .ink { stroke: var(--text); fill: none; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+    .ink-thin { stroke: var(--text-muted); fill: none; stroke-width: .9; }
+    .fill-glass { fill: var(--glass); }
+    .fill-brass { fill: var(--brass); }
+    .fill-bg { fill: var(--bg); }
+    .fill-soft { fill: var(--bg-soft); }
+    .svg-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.4px; fill: var(--text-muted); }
+    .svg-note { font-family: var(--font); font-style: italic; font-size: 13px; fill: var(--text); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite; }
+      .ripple { animation: ripple 5s ease-in-out infinite; }
+      @keyframes sway { 50% { transform: rotate(1.6deg); } }
+      @keyframes ripple { 50% { opacity: .45; } }
     }
-    .cards {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; gap: 14px;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+
+    /* Inscripción del dintel */
+    .lintel {
+      margin: 40px 0 0; padding: 14px 0;
+      border-top: 1px solid var(--text); border-bottom: 1px solid var(--text);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; align-items: baseline;
     }
-    .card {
-      position: relative; height: 100%;
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 20px; border-radius: var(--radius);
+    .lintel q { font-style: italic; font-size: clamp(1.05rem, 2.2vw, 1.35rem); quotes: "«" "»"; }
+    .lintel cite { font-family: var(--font-mono); font-style: normal; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+
+    .section-label {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px;
+      margin: 56px 0 22px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .section-label h2 { margin: 0; font: inherit; color: var(--text); }
+
+    /* El muro: proyectos como cuadros con cédula */
+    .wall {
+      list-style: none; margin: 0; padding: 36px 28px 30px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 36px 26px;
+      background: var(--bg-soft);
+      border-bottom: 4px solid var(--text);
+    }
+    .piece { flex: 1 1 140px; max-width: 280px; min-width: 0; }
+    .piece.wide { flex-basis: 250px; max-width: 400px; }
+    .piece > a, .piece > div { display: block; color: inherit; text-decoration: none; }
+    .canvas {
+      position: relative; aspect-ratio: 4 / 3; max-width: 100%;
+      border: 9px solid var(--text);
+      box-shadow: inset 0 0 0 6px var(--surface), inset 0 0 0 7px var(--border), var(--shadow);
+      overflow: hidden;
+      transition: transform .25s ease;
+    }
+    .piece.tall .canvas { aspect-ratio: 3 / 4; }
+    .canvas .act {
+      position: absolute; left: 14px; bottom: 14px;
+      font-family: var(--font-mono); font-size: .72rem;
+      background: var(--surface); color: var(--text); padding: 3px 8px;
+    }
+    .piece > a:hover .canvas, .piece > a:focus-visible .canvas { transform: translateY(-4px); }
+    .piece > a:focus-visible { outline: none; }
+    .piece > a:focus-visible .canvas { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .cedula {
+      margin-top: 14px; padding: 8px 12px;
       background: var(--surface); border: 1px solid var(--border);
+      display: grid; gap: 2px;
+    }
+    .cedula b { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; line-height: 1.15; }
+    .cedula span { font-size: .88rem; font-style: italic; color: var(--text-muted); }
+    .cedula small { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: .68rem; color: var(--text-muted); margin-top: 4px; }
+    .st { display: inline-flex; align-items: center; gap: 6px; }
+    .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glass); }
+    .st.bench::before { background: var(--brass); }
+
+    /* Pinturas hechas con CSS hasta que haya capturas reales */
+    .art-pac { background:
+      radial-gradient(circle at 26% 62%, #f2c94c 0 8%, transparent 8.5%),
+      radial-gradient(circle at 70% 34%, #8fd3c4 0 12%, transparent 12.5%),
+      radial-gradient(circle at 82% 78%, #c78bd6 0 6%, transparent 6.5%),
+      radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(255,255,255,.08) 30.5% 31%, transparent 31.5%),
+      #0f1324; }
+    .art-race { background:
+      linear-gradient(165deg, transparent 0 58%, rgba(255,255,255,.12) 58.3% 59%, transparent 59.3%),
+      linear-gradient(170deg, #17204f 0%, #5d3c96 52%, #e9845a 100%); }
+    .art-spec { background:
+      radial-gradient(circle at 68% 30%, #5fa4e0 0 11%, #2a5a8f 11.5% 12.5%, transparent 13%),
+      linear-gradient(to bottom, #07080c 0 70%, #6a6762 70.3%, #8b8781 100%); }
+    .art-flor { background:
+      radial-gradient(ellipse 22% 14% at 52% 58%, #ecefe9 0 98%, transparent 100%),
+      radial-gradient(ellipse 30% 9% at 38% 38%, #8fae9c 0 98%, transparent 100%),
+      radial-gradient(circle at 66% 50%, #34606e 0 3.5%, transparent 4%),
+      #efeee6; }
+    .art-viaje { background:
+      radial-gradient(circle at 20% 30%, #fff 0 .6%, transparent .8%),
+      radial-gradient(circle at 76% 18%, #fff 0 .5%, transparent .7%),
+      radial-gradient(circle at 60% 72%, #f2c94c 0 7%, transparent 7.5%),
+      radial-gradient(circle at 36% 60%, transparent 0 20%, rgba(255,255,255,.18) 20.5% 21%, transparent 21.5%),
+      #0b0e1c; }
+
+    /* Cuartos de la casa (antes: tarjetas) */
+    .rooms {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    }
+    .room {
+      display: flex; gap: 14px; align-items: center; height: 100%;
+      padding: 16px 18px; border: 1px solid var(--border);
       color: var(--text); text-decoration: none;
-      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
-    .card h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; }
-    .card p { margin: 0; color: var(--text-muted); font-size: .95rem; }
-    .tag {
-      align-self: flex-start; margin-top: auto;
-      padding: 2px 10px; border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--text-muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+    .room svg { width: 28px; height: 28px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.1; }
+    .room h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
+    .room p { margin: 0; font-family: var(--font-mono); font-size: .7rem; color: var(--text-muted); }
+    .room:hover, .room:focus-visible { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .room:hover p, .room:focus-visible p { color: var(--bg); opacity: .8; }
+    .tag { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .fig { max-width: 560px; }
+      .wall { padding: 28px 18px 24px; gap: 30px 20px; }
+      .piece, .piece.wide { max-width: none; }
     }
-    .card .tag { margin-top: 10px; }
 
     /* ---------- Vistas secundarias ---------- */
+    .page-head { max-width: 760px; }
     .page-head h1 {
-      margin: 0 0 12px;
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08;
+      margin: 0 0 14px;
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -.015em;
     }
-    .page-head p { margin: 0; color: var(--text-muted); font-size: 1.1rem; max-width: 60ch; }
+    .page-head p { margin: 0; color: var(--text-muted); font-size: 1.15rem; max-width: 52ch; }
+    .page-head .plate { margin: 0 0 22px; font-size: .7rem; max-width: none; }
     .notice {
-      margin-top: 32px; padding: 28px;
-      border: 1px dashed var(--border); border-radius: var(--radius);
-      background: var(--bg-soft);
+      margin-top: 36px; padding: 26px 28px;
+      border: 1px dashed var(--text-muted);
       max-width: 640px;
     }
-    .notice strong { display: block; color: var(--accent); font-size: 1.15rem; margin-bottom: 4px; }
-    .notice p { margin: 0; color: var(--text-muted); }
+    .notice strong { display: block; font-family: var(--font-mono); font-weight: 400; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 6px; }
+    .notice p { margin: 0; font-style: italic; }
 
     .panel {
-      margin-top: 32px; padding: 24px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-top: 36px; padding: 26px 28px;
+      background: var(--surface); border: 1px solid var(--border);
     }
-    .panel h2 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1.4rem; }
-    .panel > p { margin: 0 0 16px; color: var(--text-muted); }
+    .panel h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; }
+    .panel > p { margin: 0 0 18px; color: var(--text-muted); }
     .empty { margin: 0; color: var(--text-muted); font-style: italic; }
-    .cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+    .cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; margin-top: 36px; }
     .cols .panel { margin-top: 0; }
-    .cols { margin-top: 32px; }
 
     /* Suena */
     .song-list, .supporters { list-style: none; margin: 0; padding: 0; }
-    .song-list li + li { margin-top: 10px; }
     .song-list a {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--bg-soft);
-      color: var(--text); text-decoration: none; font-weight: 600;
-      transition: border-color .15s ease;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: 1.2rem;
     }
-    .song-list a:hover { border-color: var(--accent); }
-    .song-list .platform { color: var(--accent); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+    .song-list a:hover { color: var(--accent); }
+    .song-list .platform { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
 
     /* Juega */
     .game-stage {
-      position: relative; margin-top: 32px;
+      position: relative; margin-top: 36px;
       height: min(78vh, 720px);
       height: min(720px, calc(100dvh - var(--header-h) - 32px));
       min-height: 240px;
       display: grid; place-items: center; overflow: hidden;
-      background: #000; border: 1px solid var(--border); border-radius: var(--radius);
+      background: #000; border: 9px solid var(--text);
+      box-shadow: var(--shadow);
     }
     .game-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    /* Aviso "Cargando…": el escenario es negro en ambos temas, por eso el color es fijo. */
+    /* El escenario es negro en ambos temas: colores fijos a propósito. */
+    .game-stage .btn-primary { background: #f3f2ec; color: #22261f; border-color: #f3f2ec; }
+    .game-stage .btn-primary:hover { background: #9fc7af; border-color: #9fc7af; color: #132019; }
     .game-loading {
       position: absolute; inset: 0; margin: 0;
       display: grid; place-items: center;
-      color: #e8ecf8; font-size: .95rem; letter-spacing: .04em;
+      color: #e8ecf8; font-family: var(--font-mono); font-size: .85rem; letter-spacing: .06em;
       pointer-events: none;
     }
-    .game-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+    .game-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; font-family: var(--font-mono); font-size: .8rem; }
     .game-bar p { margin: 0; }
-    .linklike { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .linklike { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
 
     /* Formularios */
-    .field { margin-bottom: 14px; }
-    .field label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 600; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
     .field input, .field textarea {
-      width: 100%; padding: 11px 14px;
+      width: 100%; padding: 11px 12px;
       font: inherit; color: var(--text);
-      background: var(--bg); border: 1px solid var(--field-border); border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--field-border); border-radius: 0;
     }
     .field textarea { min-height: 130px; resize: vertical; }
     .field input:focus-visible, .field textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .consent { margin: 14px 0 0; color: var(--text-muted); font-size: .85rem; }
-    .form-status { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft); font-size: .92rem; }
+    .form-status { margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--border); background: var(--bg-soft); font-size: .92rem; }
     .form-status:empty { margin: 0; padding: 0; border: 0; }
     .form-status.ok { border-color: var(--accent); }
-    .form-status.warn, .form-status.err { border-style: dashed; border-color: var(--accent); }
-    .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+    .form-status.warn, .form-status.err { border-style: dashed; border-color: var(--brass); }
+    .btn[disabled] { opacity: .6; cursor: progress; }
 
     /* Sé parte */
-    .supporters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .supporters li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); font-size: .92rem; }
-    .donate-hint { margin: 14px 0 0; color: var(--text-muted); font-size: .9rem; }
+    .supporters { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .supporters li { font-family: var(--font-display); font-size: 1.15rem; }
+    .supporters li + li::before { content: "·"; margin-right: 18px; color: var(--brass); }
+    .donate-hint { margin: 14px 0 0; color: var(--text-muted); font-size: .9rem; font-style: italic; }
 
-    /* ---------- Pie ---------- */
-    .site-footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--text-muted); font-size: .9rem; }
-    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+    /* ---------- Pie: el jardín ---------- */
+    .site-footer { border-top: 1px solid var(--text); padding: 28px 0 32px; color: var(--text-muted); font-size: .9rem; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; font-family: var(--font-mono); font-size: .75rem; }
     .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .social .pending { font-style: italic; }
     .foot p { margin: 0; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -327,9 +437,10 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#inicio" aria-label="Yetzer Lab">
-        <span class="brand-mark" aria-hidden="true">Y</span>
+        <svg class="brand-mark" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="17" cy="17" r="16"/><path d="M9 26V14l8-6 8 6v12z" stroke-linejoin="round"/><path d="M14 26v-8h6v8"/></svg>
         <span>Yetzer Lab</span>
       </a>
+      <span class="brand-motto" data-i18n="brand.motto">Una casa para hacer cosas</span>
 
       <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.label" aria-label="Menú principal">
         <ul>
@@ -368,52 +479,118 @@
 
   <main id="main">
 
-    <!-- ===== Inicio ===== -->
+    <!-- ===== Inicio: la fachada y el recibidor ===== -->
     <section class="view" id="view-inicio" data-view="inicio" tabindex="-1">
       <div class="wrap">
         <div class="hero">
-          <p class="eyebrow" data-i18n="home.eyebrow">Taller creativo</p>
-          <h1>Yetzer <em>Lab</em></h1>
-          <p class="lead" data-i18n="home.lead">Un taller abierto para dar forma a las ideas: escribir, hacer música, compartir, jugar y construir cosas juntos.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#juega" data-i18n="home.cta1">Entra a jugar</a>
-            <a class="btn btn-ghost" href="#creemos-juntos" data-i18n="home.cta2">Creemos juntos</a>
+          <div>
+            <p class="plate"><b data-i18n="home.plate">Lámina 001</b><span data-i18n="home.eyebrow">La casa del taller</span></p>
+            <h1>Yetzer <em>Lab</em></h1>
+            <p class="lead" data-i18n="home.lead">Un taller abierto para dar forma a las ideas.</p>
+            <hr class="rule">
+            <p class="note" data-i18n="home.note">Aquí se escribe, se hace música, se juega y se construyen cosas. Cada proyecto cuelga en el muro como un cuadro: lo puedes contemplar y, cuando está listo, tocarlo.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#juega" data-i18n="home.cta1">Entra a jugar</a>
+              <a class="btn btn-ghost" href="#creemos-juntos" data-i18n="home.cta2">Creemos juntos</a>
+            </div>
           </div>
+
+          <figure class="fig">
+            <svg viewBox="0 0 640 470" role="img" aria-labelledby="fig1-t">
+              <title id="fig1-t" data-i18n="home.figAlt">Dibujo de la fachada de la casa: recibidor de triple altura al centro, cocina a un lado, jardín con árbol y lago.</title>
+              <!-- suelo -->
+              <path class="ink" d="M10 410h620"/>
+              <path class="ink-thin" d="M40 428h120M200 440h70M470 432h140"/>
+              <!-- ala izquierda: escaparate y taller -->
+              <path class="ink fill-bg" d="M120 410V230l75-55 75 55v180z"/>
+              <rect class="ink-thin" x="140" y="330" width="62" height="56"/>
+              <path class="ink" d="M222 410v-74h30v74"/>
+              <rect class="ink-thin" x="150" y="250" width="40" height="46"/>
+              <rect class="ink-thin" x="210" y="250" width="40" height="46"/>
+              <!-- recibidor de triple altura -->
+              <path class="ink fill-bg" d="M270 410V140l85-70 85 70v270z"/>
+              <path class="ink" d="M336 92h38"/>
+              <path class="fill-glass ripple" d="M300 160h110v200H300z" opacity=".35"/>
+              <rect class="ink" x="300" y="160" width="110" height="200"/>
+              <path class="ink-thin" d="M355 160v200M300 226h110M300 293h110"/>
+              <rect class="fill-brass" x="314" y="174" width="24" height="34" opacity=".8"/>
+              <rect class="fill-soft ink-thin" x="370" y="240" width="26" height="40"/>
+              <path class="ink" d="M328 410v-50h54v50"/>
+              <path class="ink" d="M318 360h74"/>
+              <!-- ala derecha: cocina y estudio -->
+              <path class="ink fill-bg" d="M440 410V250l60-44 60 44v160z"/>
+              <rect class="ink-thin" x="458" y="270" width="36" height="42"/>
+              <rect class="ink-thin" x="506" y="270" width="36" height="42"/>
+              <rect class="ink-thin" x="462" y="340" width="76" height="46"/>
+              <path class="ink-thin" d="M500 340v46"/>
+              <!-- jardín: árbol y lago -->
+              <g class="sway"><path class="ink" d="M598 410v-70"/><circle class="ink fill-bg" cx="598" cy="310" r="34"/><circle class="ink-thin" cx="588" cy="300" r="14"/></g>
+              <ellipse class="fill-glass ripple" cx="560" cy="440" rx="56" ry="9" opacity=".55"/>
+              <ellipse class="ink" cx="560" cy="440" rx="56" ry="9"/>
+              <!-- farol de la calle -->
+              <path class="ink" d="M52 410V300h18"/><circle class="ink" cx="74" cy="306" r="6"/>
+              <!-- leyendas -->
+              <path class="ink-thin" d="M410 120l60-50"/>
+              <text class="svg-label" x="474" y="62">A · RECIBIDOR</text>
+              <text class="svg-note" x="474" y="80" data-i18n="home.figA">los proyectos</text>
+              <path class="ink-thin" d="M168 330l-58-106"/>
+              <text class="svg-label" x="12" y="196">B · ESCAPARATE</text>
+              <text class="svg-note" x="12" y="214" data-i18n="home.figB">juegos y canciones</text>
+              <path class="ink-thin" d="M606 278l-8-10"/>
+              <text class="svg-label" x="562" y="262">C · JARDÍN</text>
+            </svg>
+            <figcaption><span class="mono">Fig. 1</span><span data-i18n="home.fig">La casa vista desde la calle</span></figcaption>
+          </figure>
         </div>
 
-        <h2 class="section-title" data-i18n="home.explore">Explora el taller</h2>
-        <ul class="cards">
-          <li><a class="card" href="#expresa">
-            <h3 data-i18n="nav.expresa">Expresa</h3>
-            <p data-i18n="cards.expresa">Palabras, imágenes e ideas en voz propia.</p>
-            <span class="tag" data-i18n="soon.tag">Próximamente</span>
-          </a></li>
-          <li><a class="card" href="#suena">
-            <h3 data-i18n="nav.suena">Suena</h3>
-            <p data-i18n="cards.suena">Canciones y sonidos hechos en el taller.</p>
-          </a></li>
-          <li><a class="card" href="#comparte">
-            <h3 data-i18n="nav.comparte">Comparte</h3>
-            <p data-i18n="cards.comparte">Recursos y aprendizajes para llevar.</p>
-            <span class="tag" data-i18n="soon.tag">Próximamente</span>
-          </a></li>
-          <li><a class="card" href="#juega">
-            <h3 data-i18n="nav.juega">Juega</h3>
-            <p data-i18n="cards.juega">Juegos para el navegador, sin instalar nada.</p>
-          </a></li>
-          <li><a class="card" href="#forja">
-            <h3 data-i18n="nav.forja">Forja</h3>
-            <p data-i18n="cards.forja">Herramientas y proyectos en construcción.</p>
-            <span class="tag" data-i18n="soon.tag">Próximamente</span>
-          </a></li>
-          <li><a class="card" href="#creemos-juntos">
-            <h3 data-i18n="nav.creemos">Creemos juntos</h3>
-            <p data-i18n="cards.creemos">Escríbenos o deja tu correo para enterarte de lo nuevo.</p>
-          </a></li>
-          <li><a class="card" href="#se-parte">
-            <h3 data-i18n="nav.separte">Sé parte</h3>
-            <p data-i18n="cards.separte">Apoya al taller y conoce a quienes lo sostienen.</p>
-          </a></li>
+        <blockquote class="lintel">
+          <q data-i18n="home.verse">Para gloria mía los he creado, los formé y los hice.</q>
+          <cite data-i18n="home.verseRef">Isaías 43:7</cite>
+        </blockquote>
+
+        <div class="section-label"><h2 data-i18n="home.wall">El muro del recibidor</h2><span data-i18n="home.wallNote">Proyectos con su cédula</span></div>
+        <ul class="wall">
+          <li class="piece wide">
+            <a href="#juega">
+              <div class="canvas art-pac"><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="cedula"><b>PAC-PLANETS</b><span data-i18n="wall.pac">Laberinto entre planetas</span><small><span data-i18n="wall.pacTech">Juego · navegador</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
+            </a>
+          </li>
+          <li class="piece">
+            <div>
+              <div class="canvas art-race"></div>
+              <div class="cedula"><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small><span>WebGL · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
+            </div>
+          </li>
+          <li class="piece tall">
+            <div>
+              <div class="canvas art-flor"></div>
+              <div class="cedula"><b>Florisuga mellivora</b><span data-i18n="wall.flor">Colibrí mecánico que se arma y desarma</span><small><span>3D · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
+            </div>
+          </li>
+          <li class="piece">
+            <div>
+              <div class="canvas art-spec"></div>
+              <div class="cedula"><b>SPEC</b><span data-i18n="wall.spec">La Tierra vista desde la Luna</span><small><span>3D · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
+            </div>
+          </li>
+          <li class="piece">
+            <div>
+              <div class="canvas art-viaje"></div>
+              <div class="cedula"><b data-i18n="wall.viajeT">Viaje espacial</b><span data-i18n="wall.viaje">La travesía que sigue a PAC-PLANETS</span><small><span data-i18n="wall.viajeTech">Juego · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="section-label"><h2 data-i18n="home.explore">Los cuartos de la casa</h2><span data-i18n="home.exploreNote">7 cuartos</span></div>
+        <ul class="rooms">
+          <li><a class="room" href="#expresa"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 22c4-1 12-10 16-16M6 22l2-5 4 4z"/></svg><span><h3 data-i18n="nav.expresa">Expresa</h3><p data-i18n="cards.expresa">Palabras, imágenes e ideas en voz propia.</p></span></a></li>
+          <li><a class="room" href="#suena"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 21V7l12-2v14"/><circle cx="7.5" cy="21" r="2.5"/><circle cx="19.5" cy="19" r="2.5"/></svg><span><h3 data-i18n="nav.suena">Suena</h3><p data-i18n="cards.suena">Canciones y sonidos hechos en el taller.</p></span></a></li>
+          <li><a class="room" href="#comparte"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 5h11l4 4v14H7zM18 5v4h4M10 13h9M10 17h9"/></svg><span><h3 data-i18n="nav.comparte">Comparte</h3><p data-i18n="cards.comparte">Folletos y recursos para llevar.</p></span></a></li>
+          <li><a class="room" href="#juega"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M14 14 22 10v8z"/></svg><span><h3 data-i18n="nav.juega">Juega</h3><p data-i18n="cards.juega">Juegos para el navegador, sin instalar nada.</p></span></a></li>
+          <li><a class="room" href="#forja"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 20h20M7 20v-9h14v9M11 11V6h6v5"/></svg><span><h3 data-i18n="nav.forja">Forja</h3><p data-i18n="cards.forja">Proyectos en construcción.</p></span></a></li>
+          <li><a class="room" href="#creemos-juntos"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7h20v12H12l-5 4v-4H4z"/></svg><span><h3 data-i18n="nav.creemos">Creemos juntos</h3><p data-i18n="cards.creemos">Escríbenos o deja tu correo.</p></span></a></li>
+          <li><a class="room" href="#se-parte"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23S5 17 5 10a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 7-9 13-9 13z"/></svg><span><h3 data-i18n="nav.separte">Sé parte</h3><p data-i18n="cards.separte">Apoya al taller.</p></span></a></li>
         </ul>
       </div>
     </section>
@@ -422,6 +599,7 @@
     <section class="view" id="view-expresa" data-view="expresa" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.expresa"></span></p>
           <h1 data-i18n="nav.expresa">Expresa</h1>
           <p data-i18n="cards.expresa">Palabras, imágenes e ideas en voz propia.</p>
         </div>
@@ -436,6 +614,7 @@
     <section class="view" id="view-suena" data-view="suena" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.suena"></span></p>
           <h1 data-i18n="nav.suena">Suena</h1>
           <p data-i18n="cards.suena">Canciones y sonidos hechos en el taller.</p>
         </div>
@@ -452,6 +631,7 @@
     <section class="view" id="view-comparte" data-view="comparte" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.comparte"></span></p>
           <h1 data-i18n="nav.comparte">Comparte</h1>
           <p data-i18n="cards.comparte">Recursos y aprendizajes para llevar.</p>
         </div>
@@ -466,6 +646,7 @@
     <section class="view" id="view-juega" data-view="juega" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.juega"></span></p>
           <h1 data-i18n="nav.juega">Juega</h1>
           <p data-i18n="cards.juega">Juegos para el navegador, sin instalar nada.</p>
         </div>
@@ -485,6 +666,7 @@
     <section class="view" id="view-forja" data-view="forja" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.forja"></span></p>
           <h1 data-i18n="nav.forja">Forja</h1>
           <p data-i18n="cards.forja">Herramientas y proyectos en construcción.</p>
         </div>
@@ -499,6 +681,7 @@
     <section class="view" id="view-creemos-juntos" data-view="creemos-juntos" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.creemos"></span></p>
           <h1 data-i18n="nav.creemos">Creemos juntos</h1>
           <p data-i18n="cards.creemos">Escríbenos o deja tu correo para enterarte de lo nuevo.</p>
         </div>
@@ -551,6 +734,7 @@
     <section class="view" id="view-se-parte" data-view="se-parte" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
+          <p class="plate"><b data-i18n="rooms.label">Cuarto</b><span data-i18n="rooms.separte"></span></p>
           <h1 data-i18n="nav.separte">Sé parte</h1>
           <p data-i18n="cards.separte">Apoya al taller y conoce a quienes lo sostienen.</p>
         </div>
@@ -630,16 +814,53 @@
           "closeMenu": "Cerrar menú"
         },
         "home": {
-          "eyebrow": "Taller creativo",
-          "lead": "Un taller abierto para dar forma a las ideas: escribir, hacer música, compartir, jugar y construir cosas juntos.",
+          "plate": "Lámina 001",
+          "eyebrow": "La casa del taller",
+          "lead": "Un taller abierto para dar forma a las ideas.",
+          "note": "Aquí se escribe, se hace música, se juega y se construyen cosas. Cada proyecto cuelga en el muro como un cuadro: lo puedes contemplar y, cuando está listo, tocarlo.",
           "cta1": "Entra a jugar",
           "cta2": "Creemos juntos",
-          "explore": "Explora el taller"
+          "explore": "Los cuartos de la casa",
+          "exploreNote": "7 cuartos",
+          "figAlt": "Dibujo de la fachada de la casa: recibidor de triple altura al centro, cocina a un lado, jardín con árbol y lago.",
+          "figA": "los proyectos",
+          "figB": "juegos y canciones",
+          "fig": "La casa vista desde la calle",
+          "verse": "Para gloria mía los he creado, los formé y los hice.",
+          "verseRef": "Isaías 43:7",
+          "wall": "El muro del recibidor",
+          "wallNote": "Proyectos con su cédula"
+        },
+        "brand": {
+          "motto": "Una casa para hacer cosas"
+        },
+        "rooms": {
+          "label": "Cuarto",
+          "expresa": "La biblioteca",
+          "suena": "La sala de música",
+          "comparte": "El folletero de la entrada",
+          "juega": "La sala de juegos",
+          "forja": "El taller",
+          "creemos": "La cocina",
+          "separte": "El jardín"
+        },
+        "wall": {
+          "play": "▶ Jugar",
+          "pac": "Laberinto entre planetas",
+          "pacTech": "Juego · navegador",
+          "ready": "Jugable",
+          "bench": "En el banco",
+          "race": "Carrera de naves con caídas y loops",
+          "flor": "Colibrí mecánico que se arma y desarma",
+          "spec": "La Tierra vista desde la Luna",
+          "viajeT": "Viaje espacial",
+          "viaje": "La travesía que sigue a PAC-PLANETS",
+          "viajeTech": "Juego · 2026"
         },
         "cards": {
           "expresa": "Palabras, imágenes e ideas en voz propia.",
           "suena": "Canciones y sonidos hechos en el taller.",
-          "comparte": "Recursos y aprendizajes para llevar.",
+          "comparte": "Folletos y recursos para llevar.",
           "juega": "Juegos para el navegador, sin instalar nada.",
           "forja": "Herramientas y proyectos en construcción.",
           "creemos": "Escríbenos o deja tu correo para enterarte de lo nuevo.",
@@ -717,16 +938,53 @@
           "closeMenu": "Close menu"
         },
         "home": {
-          "eyebrow": "Creative workshop",
-          "lead": "An open workshop for giving shape to ideas: writing, making music, sharing, playing and building things together.",
+          "plate": "Plate 001",
+          "eyebrow": "The workshop's house",
+          "lead": "An open workshop for giving shape to ideas.",
+          "note": "Here we write, make music, play and build things. Every project hangs on the wall like a painting: you can look at it and, once it's ready, touch it.",
           "cta1": "Start playing",
           "cta2": "Let's create together",
-          "explore": "Explore the workshop"
+          "explore": "The rooms of the house",
+          "exploreNote": "7 rooms",
+          "figAlt": "Drawing of the house front: a triple-height hall in the middle, the kitchen to one side, a garden with a tree and a pond.",
+          "figA": "the projects",
+          "figB": "games and songs",
+          "fig": "The house seen from the street",
+          "verse": "I have created him for my glory, I have formed him; yea, I have made him.",
+          "verseRef": "Isaiah 43:7",
+          "wall": "The hall wall",
+          "wallNote": "Projects with their labels"
+        },
+        "brand": {
+          "motto": "A house for making things"
+        },
+        "rooms": {
+          "label": "Room",
+          "expresa": "The library",
+          "suena": "The music room",
+          "comparte": "The brochure rack by the door",
+          "juega": "The games room",
+          "forja": "The workshop",
+          "creemos": "The kitchen",
+          "separte": "The garden"
+        },
+        "wall": {
+          "play": "▶ Play",
+          "pac": "A maze among the planets",
+          "pacTech": "Game · browser",
+          "ready": "Playable",
+          "bench": "On the bench",
+          "race": "Ship racing with drops and loops",
+          "flor": "A mechanical hummingbird that comes apart",
+          "spec": "Earth seen from the Moon",
+          "viajeT": "Space voyage",
+          "viaje": "The journey that follows PAC-PLANETS",
+          "viajeTech": "Game · 2026"
         },
         "cards": {
           "expresa": "Words, images and ideas in a voice of their own.",
           "suena": "Songs and sounds made in the workshop.",
-          "comparte": "Resources and lessons to take with you.",
+          "comparte": "Brochures and resources to take with you.",
           "juega": "Games for your browser, nothing to install.",
           "forja": "Tools and projects under construction.",
           "creemos": "Write to us or leave your email to hear what's new.",
