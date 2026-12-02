@@ -297,6 +297,7 @@
     .art-spec { background:
       radial-gradient(circle at 68% 30%, #5fa4e0 0 11%, #2a5a8f 11.5% 12.5%, transparent 13%),
       linear-gradient(to bottom, #07080c 0 70%, #6a6762 70.3%, #8b8781 100%); }
+    .art-sim { background: radial-gradient(circle at 50% 50%, #f3c66b 0 3%, transparent 3.5%), #05070c; }
     .art-flor { background:
       radial-gradient(ellipse 22% 14% at 52% 58%, #ecefe9 0 98%, transparent 100%),
       radial-gradient(ellipse 30% 9% at 38% 38%, #8fae9c 0 98%, transparent 100%),
@@ -572,10 +573,10 @@
             </a>
           </li>
           <li class="piece">
-            <div>
-              <div class="canvas art-spec"><img src="img/muro/spec.jpg" alt="" width="1000" height="562" loading="lazy"></div>
-              <div class="cedula"><b>SPEC</b><span data-i18n="wall.spec">La Tierra vista desde la Luna</span><small><span>3D · 2026</span><span class="st bench" data-i18n="wall.bench">En el banco</span></small></div>
-            </div>
+            <a href="forja/spec/" target="_blank" rel="noopener">
+              <div class="canvas art-spec"><img src="img/muro/spec.jpg" alt="" width="1000" height="562" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>SPEC</b><span data-i18n="wall.spec">La Tierra vista desde la Luna</span><small><span>3D · 2026</span><span class="st" data-i18n="wall.open">Abierto</span></small></div>
+            </a>
           </li>
           <li class="piece">
             <div>
@@ -674,6 +675,18 @@
           <p data-i18n="cards.forja">Herramientas y proyectos en construcción.</p>
         </div>
         <ul class="wall forge-wall">
+          <li class="piece wide">
+            <a href="forja/spec/" target="_blank" rel="noopener">
+              <div class="canvas art-spec"><img src="img/muro/spec.jpg" alt="" width="1000" height="562" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>SPEC</b><span data-i18n="forge.spec">La Tierra vista desde la superficie de la Luna, con astronomía real y la luz de las fotos del Apollo.</span><small><span data-i18n="forge.specTech">Simulador 3D · español</span><span>27 nov 2026</span></small></div>
+            </a>
+          </li>
+          <li class="piece wide">
+            <a href="forja/sistema-solar/" target="_blank" rel="noopener">
+              <div class="canvas art-sim"><img src="img/muro/sistema-solar.jpg" alt="" width="800" height="600" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b data-i18n="forge.simT">El Sistema Solar en la Vía Láctea</b><span data-i18n="forge.sim">Un viaje en cinco paradas, de la Tierra a la galaxia. La segunda es la Tierra vista desde la Luna.</span><small><span data-i18n="forge.simTech">Simulador 3D · español</span><span>2 dic 2026</span></small></div>
+            </a>
+          </li>
           <li class="piece tall">
             <a href="forja/florisuga/" target="_blank" rel="noopener">
               <div class="canvas art-flor"><img src="img/muro/florisuga.jpg" alt="" width="600" height="800" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
@@ -681,7 +694,7 @@
             </a>
           </li>
         </ul>
-        <p class="forge-note" data-i18n="forge.note">Se abre en una pestaña nueva. Es una escena 3D: se ve mejor en una computadora. Pronto llegan SPEC y el simulador del sistema solar.</p>
+        <p class="forge-note" data-i18n="forge.note">Se abren en una pestaña nueva. Son escenas 3D: se ven mejor en una computadora.</p>
       </div>
     </section>
 
@@ -872,7 +885,10 @@
           "specTech": "Simulador 3D · español",
           "flor": "Un colibrí mecánico: museo, anatomía, vista explotada, vuelo e iridiscencia.",
           "florTech": "Estudio 3D · inglés",
-          "note": "Se abre en una pestaña nueva. Es una escena 3D: se ve mejor en una computadora. Pronto llegan SPEC y el simulador del sistema solar."
+          "simT": "El Sistema Solar en la Vía Láctea",
+          "sim": "Un viaje en cinco paradas, de la Tierra a la galaxia. La segunda es la Tierra vista desde la Luna.",
+          "simTech": "Simulador 3D · español",
+          "note": "Se abren en una pestaña nueva. Son escenas 3D: se ven mejor en una computadora."
         },
         "cards": {
           "expresa": "Palabras, imágenes e ideas en voz propia.",
@@ -1005,7 +1021,10 @@
           "specTech": "3D simulator · Spanish",
           "flor": "A mechanical hummingbird: museum, anatomy, exploded view, flight and iridescence.",
           "florTech": "3D study · English",
-          "note": "It opens in a new tab. It is a 3D scene and looks best on a computer. SPEC and the solar system simulator are coming soon."
+          "simT": "The Solar System in the Milky Way",
+          "sim": "A journey in five stops, from Earth to the galaxy. The second is Earth seen from the Moon.",
+          "simTech": "3D simulator · Spanish",
+          "note": "They open in a new tab. They are 3D scenes and look best on a computer."
         },
         "cards": {
           "expresa": "Words, images and ideas in a voice of their own.",
