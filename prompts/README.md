@@ -11,3 +11,5 @@ Prompts limpios para compartir: cada proyecto de Yetzer Lab termina con un promp
 | El Sistema Solar en la Vía Láctea | sistema-solar-relevo-v1.md | 2 dic 2026 | ES |
 | GLIM · el viaje | glim-viaje-brief.md | 2 dic 2026 | EN |
 | Chamaeleo Mechanica | chamaeleo-mechanica-v2-es.md, chamaeleo-mechanica-v2-en.md | 2 dic 2026 | ES, EN |
+| Florisuga Mechanica III | florisuga-mechanica-relevo-v4.md | 8 dic 2026 | ES |
+| Viaje cósmico en cinco paradas (en preparación) | movimiento-cosmico-relevo-v4.md | 8 dic 2026 | ES |

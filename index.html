@@ -295,6 +295,17 @@
     .st { display: inline-flex; align-items: center; gap: 6px; }
     .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glass); }
     .st.bench::before { background: var(--brass); }
+    /* Sello de las piezas nuevas (Opus 5.5): con música y también en el celular */
+    .sello {
+      position: absolute; z-index: 1; top: 14px; right: 14px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: .66rem; letter-spacing: .04em;
+      background: var(--brass); color: #1d1a12; padding: 3px 7px;
+      transform: rotate(2deg); box-shadow: 0 1px 0 rgba(0,0,0,.25);
+    }
+    .sello i { font-style: normal; font-size: .9rem; line-height: 1; }
+    .piece.prep .canvas img { filter: grayscale(.85) contrast(.95) brightness(.8); }
+    .piece.prep .canvas .act { background: var(--brass); color: #1d1a12; }
 
     /* Pinturas hechas con CSS hasta que haya capturas reales */
     .art-pac { background:
@@ -615,10 +626,10 @@
               <div class="cedula"><b>UPFALL</b><span data-i18n="wall.race">Carrera de naves con caídas y loops</span><small><span>WebGL · 2026</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
             </a>
           </li>
-          <li class="piece tall">
-            <a href="forja/florisuga/" target="_blank" rel="noopener">
-              <div class="canvas art-flor"><img src="img/muro/florisuga.jpg" alt="" width="600" height="800" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
-              <div class="cedula"><b>Florisuga mellivora</b><span data-i18n="wall.flor">Colibrí mecánico que se arma y desarma</span><small><span>3D · 2026</span><span class="st" data-i18n="wall.open">Abierto</span></small></div>
+          <li class="piece">
+            <a href="forja/florisuga-iii/" target="_blank" rel="noopener">
+              <div class="canvas art-flor"><img src="img/muro/florisuga-iii.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>Florisuga Mechanica III</b><span data-i18n="wall.flor">Colibrí mecánico que se arma y desarma</span><small><span>3D · 2026</span><span class="st" data-i18n="wall.open">Abierto</span></small></div>
             </a>
           </li>
           <li class="piece">
@@ -628,9 +639,9 @@
             </a>
           </li>
           <li class="piece">
-            <a href="forja/camaleon/" target="_blank" rel="noopener">
-              <div class="canvas art-flor"><img src="img/muro/camaleon.jpg" alt="" width="800" height="600" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
-              <div class="cedula"><b>Chamaeleo Mechanica</b><span data-i18n="wall.cam">Camaleón mecánico que caza y cambia de color</span><small><span>3D · 2026</span><span class="st" data-i18n="wall.open">Abierto</span></small></div>
+            <a href="forja/camaleon-ii/" target="_blank" rel="noopener">
+              <div class="canvas art-flor"><img src="img/muro/camaleon-ii.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>Chamaeleo Mechanica II</b><span data-i18n="wall.cam">Camaleón mecánico que caza y cambia de color</span><small><span>3D · 2026</span><span class="st" data-i18n="wall.open">Abierto</span></small></div>
             </a>
           </li>
           <li class="piece">
@@ -744,6 +755,30 @@
           <p data-i18n="cards.forja">Herramientas y proyectos en construcción.</p>
         </div>
         <ul class="wall forge-wall">
+          <li class="piece">
+            <a href="forja/camaleon-ii/" target="_blank" rel="noopener">
+              <div class="canvas art-flor"><img src="img/muro/camaleon-ii.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>Chamaeleo Mechanica II</b><span data-i18n="forge.cam2">La segunda construcción del camaleón, desde cero: más fiel al animal real, con fotos de referencia y una pieza de música para cada modo.</span><small><span data-i18n="forge.newTech">Estudio 3D · Opus 5.5</span><span>6 dic 2026</span></small></div>
+            </a>
+          </li>
+          <li class="piece">
+            <a href="forja/florisuga-iii/" target="_blank" rel="noopener">
+              <div class="canvas art-flor"><img src="img/muro/florisuga-iii.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
+              <div class="cedula"><b>Florisuga Mechanica III</b><span data-i18n="forge.flor3">La tercera construcción del colibrí: plumas en todo el cuerpo, despiece pieza por pieza, fondos de color y música.</span><small><span data-i18n="forge.newTech">Estudio 3D · Opus 5.5</span><span>6 dic 2026</span></small></div>
+            </a>
+          </li>
+          <li class="piece prep">
+            <div>
+              <div class="canvas art-race"><img src="img/muro/bonewake.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.prep">En preparación</span></div>
+              <div class="cedula"><b>BONEWAKE</b><span data-i18n="forge.bone">Una carrera antigravedad nueva, sobre el esqueleto de un leviatán. Un mundo distinto, no una versión de UPFALL.</span><small><span data-i18n="forge.boneTech">Juego · Opus 5.5</span><span class="st bench" data-i18n="wall.prep">En preparación</span></small></div>
+            </div>
+          </li>
+          <li class="piece prep">
+            <div>
+              <div class="canvas art-sim"><img src="img/muro/movimiento-cosmico.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.prep">En preparación</span></div>
+              <div class="cedula"><b data-i18n="forge.cosT">Viaje cósmico</b><span data-i18n="forge.cos">Cómo nos movemos en el cosmos, en cinco paradas y a escala real: de la Tierra a la galaxia.</span><small><span data-i18n="forge.newTech3">Simulador 3D · Opus 5.5</span><span class="st bench" data-i18n="wall.prep">En preparación</span></small></div>
+            </div>
+          </li>
           <li class="piece wide">
             <a href="forja/spec/" target="_blank" rel="noopener">
               <div class="canvas art-spec"><img src="img/muro/spec.jpg" alt="" width="1000" height="562" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
@@ -762,14 +797,14 @@
               <div class="cedula"><b>Florisuga mellivora</b><span data-i18n="forge.flor">Un colibrí mecánico: museo, anatomía, vista explotada, vuelo e iridiscencia.</span><small><span data-i18n="forge.florTech">Estudio 3D · inglés</span><span>28 nov 2026</span></small></div>
             </a>
           </li>
-                  <li class="piece">
+          <li class="piece">
             <a href="forja/camaleon/" target="_blank" rel="noopener">
               <div class="canvas art-flor"><img src="img/muro/camaleon.jpg" alt="" width="800" height="600" loading="lazy"><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
               <div class="cedula"><b>Chamaeleo Mechanica</b><span data-i18n="forge.cam">Un camaleón mecánico: museo, anatomía, vista explotada, cacería con la lengua y piel que cambia de color.</span><small><span data-i18n="forge.camTech">Estudio 3D · inglés</span><span>26 nov 2026</span></small></div>
             </a>
           </li>
         </ul>
-        <p class="forge-note" data-i18n="forge.note">Se abren en una pestaña nueva. Son escenas 3D: se ven mejor en una computadora.</p>
+        <p class="forge-note" data-i18n="forge.note">Se abren en una pestaña nueva. Las que llevan el sello ♪ música · celular se hicieron con Opus 5.5: tienen música y se ven también en el celular. Las demás se ven mejor en una computadora.</p>
         <p class="forge-note"><a href="prompts.html" data-i18n="forge.prompts">Prompts de origen: cómo empezó cada proyecto →</a></p>
       </div>
     </section>
@@ -960,7 +995,10 @@
           "cam": "Camaleón mecánico que caza y cambia de color",
           "viajeT": "Viaje espacial",
           "viaje": "El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia",
-          "viajeTech": "Juego · 2026"
+          "viajeTech": "Juego · 2026",
+          "sello": "música · celular",
+          "selloTitle": "Hecho con Opus 5.5: tiene música y se ve también en el celular",
+          "prep": "En preparación"
         },
         "forge": {
           "spec": "La Tierra vista desde la superficie de la Luna, con astronomía real y la luz de las fotos del Apollo.",
@@ -972,7 +1010,15 @@
           "simT": "El Sistema Solar en la Vía Láctea",
           "sim": "Un viaje en cinco paradas, de la Tierra a la galaxia. La segunda es la Tierra vista desde la Luna.",
           "simTech": "Simulador 3D · español",
-          "note": "Se abren en una pestaña nueva. Son escenas 3D: se ven mejor en una computadora.",
+          "cam2": "La segunda construcción del camaleón, desde cero: más fiel al animal real, con fotos de referencia y una pieza de música para cada modo.",
+          "flor3": "La tercera construcción del colibrí: plumas en todo el cuerpo, despiece pieza por pieza, fondos de color y música.",
+          "newTech": "Estudio 3D · Opus 5.5",
+          "bone": "Una carrera antigravedad nueva, sobre el esqueleto de un leviatán. Un mundo distinto, no una versión de UPFALL.",
+          "boneTech": "Juego · Opus 5.5",
+          "cosT": "Viaje cósmico",
+          "cos": "Cómo nos movemos en el cosmos, en cinco paradas y a escala real: de la Tierra a la galaxia.",
+          "newTech3": "Simulador 3D · Opus 5.5",
+          "note": "Se abren en una pestaña nueva. Las que llevan el sello ♪ música · celular se hicieron con Opus 5.5: tienen música y se ven también en el celular. Las demás se ven mejor en una computadora.",
           "prompts": "Prompts de origen: cómo empezó cada proyecto →"
         },
         "cards": {
@@ -1104,7 +1150,10 @@
           "cam": "A mechanical chameleon that hunts and changes colour",
           "viajeT": "Space voyage",
           "viaje": "The travelling Pac-Man: six tiny worlds racing through the galaxy",
-          "viajeTech": "Game · 2026"
+          "viajeTech": "Game · 2026",
+          "sello": "music · mobile",
+          "selloTitle": "Made with Opus 5.5: it has music and also works on a phone",
+          "prep": "In preparation"
         },
         "forge": {
           "spec": "Earth seen from the surface of the Moon, with real astronomy and the light of the Apollo photographs.",
@@ -1116,7 +1165,15 @@
           "simT": "The Solar System in the Milky Way",
           "sim": "A journey in five stops, from Earth to the galaxy. The second is Earth seen from the Moon.",
           "simTech": "3D simulator · Spanish",
-          "note": "They open in a new tab. They are 3D scenes and look best on a computer.",
+          "cam2": "The chameleon's second build, from scratch: truer to the real animal, with reference photos and a piece of music for each mode.",
+          "flor3": "The hummingbird's third build: feathers over the whole body, a part-by-part exploded view, coloured backdrops and music.",
+          "newTech": "3D study · Opus 5.5",
+          "bone": "A new anti-gravity race over the skeleton of a leviathan. A different world, not a version of UPFALL.",
+          "boneTech": "Game · Opus 5.5",
+          "cosT": "Cosmic journey",
+          "cos": "How we move through the cosmos, in five stops and at real scale: from Earth to the galaxy.",
+          "newTech3": "3D simulator · Opus 5.5",
+          "note": "They open in a new tab. The ones with the ♪ music · mobile stamp were made with Opus 5.5: they have music and also work on a phone. The rest look best on a computer.",
           "prompts": "Origin prompts: how each project began →"
         },
         "cards": {
