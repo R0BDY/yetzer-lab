@@ -650,6 +650,12 @@
               <div class="cedula"><b>GLIM</b><span data-i18n="wall.viaje">El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia</span><small><span data-i18n="wall.viajeTech">Juego · 2026</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
             </a>
           </li>
+          <li class="piece">
+            <a href="#juega" data-game="bonewake">
+              <div class="canvas art-race"><img src="img/muro/bonewake.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="cedula"><b>BONEWAKE</b><span data-i18n="wall.bone">Carrera antigravedad sobre el esqueleto de un leviatán</span><small><span>WebGL · 2026</span><span class="st" data-i18n="wall.ready">Jugable</span></small></div>
+            </a>
+          </li>
         </ul>
 
         <div class="section-label"><h2 data-i18n="home.explore">Los cuartos de la casa</h2><span data-i18n="home.exploreNote">7 cuartos</span></div>
@@ -733,6 +739,10 @@
             <img src="img/muro/glim.jpg" alt="" width="800" height="600" loading="lazy">
             <span><b>GLIM</b><span data-i18n="wall.viaje">El Pac-Man que viaja: seis mundos diminutos cruzando la galaxia</span><small data-i18n="game.glimCtl">Teclado, control o pantalla táctil · en inglés</small></span>
           </button></li>
+          <li><button type="button" data-game="bonewake" aria-pressed="false">
+            <img src="img/muro/bonewake.jpg" alt="" width="800" height="600" loading="lazy">
+            <span><b>BONEWAKE</b><span data-i18n="wall.bone">Carrera antigravedad sobre el esqueleto de un leviatán</span><small data-i18n="game.boneCtl">Teclado, control o pantalla táctil · con música · en inglés</small></span>
+          </button></li>
         </ul>
         <div class="game-stage" id="game-stage">
           <button class="btn btn-primary" id="game-start" type="button">Jugar PAC-PLANETS</button>
@@ -767,11 +777,11 @@
               <div class="cedula"><b>Florisuga Mechanica III</b><span data-i18n="forge.flor3">La tercera construcción del colibrí: plumas en todo el cuerpo, despiece pieza por pieza, fondos de color y música.</span><small><span data-i18n="forge.newTech">Estudio 3D · Opus 5.5</span><span>6 dic 2026</span></small></div>
             </a>
           </li>
-          <li class="piece prep">
-            <div>
-              <div class="canvas art-race"><img src="img/muro/bonewake.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.prep">En preparación</span></div>
-              <div class="cedula"><b>BONEWAKE</b><span data-i18n="forge.bone">Una carrera antigravedad nueva, sobre el esqueleto de un leviatán. Un mundo distinto, no una versión de UPFALL.</span><small><span data-i18n="forge.boneTech">Juego · Opus 5.5</span><span class="st bench" data-i18n="wall.prep">En preparación</span></small></div>
-            </div>
+          <li class="piece">
+            <a href="#juega" data-game="bonewake">
+              <div class="canvas art-race"><img src="img/muro/bonewake.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.play">▶ Jugar</span></div>
+              <div class="cedula"><b>BONEWAKE</b><span data-i18n="forge.bone">Una carrera antigravedad nueva, sobre el esqueleto de un leviatán. Un mundo distinto, no una versión de UPFALL.</span><small><span data-i18n="forge.boneTech">Juego · Opus 5.5</span><span>7 dic 2026</span></small></div>
+            </a>
           </li>
           <li class="piece prep">
             <div>
@@ -913,7 +923,8 @@
       "games": [
         { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html" },
         { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html" },
-        { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html" }
+        { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html" },
+        { "id": "bonewake", "name": "BONEWAKE", "url": "juegos/bonewake/index.html" }
       ],
       // Ejemplo: { "title": "Nombre de la canción", "url": "https://…", "platform": "Spotify" }
       // "url" también puede ser un archivo del sitio, p. ej. "suena/cancion.mp3".
@@ -998,7 +1009,8 @@
           "viajeTech": "Juego · 2026",
           "sello": "música · celular",
           "selloTitle": "Hecho con Opus 5.5: tiene música y se ve también en el celular",
-          "prep": "En preparación"
+          "prep": "En preparación",
+          "bone": "Carrera antigravedad sobre el esqueleto de un leviatán"
         },
         "forge": {
           "spec": "La Tierra vista desde la superficie de la Luna, con astronomía real y la luz de las fotos del Apollo.",
@@ -1045,6 +1057,7 @@
           "pacCtl": "Teclado, control o pantalla táctil",
           "upCtl": "Teclado · computadora",
           "glimCtl": "Teclado, control o pantalla táctil · en inglés",
+          "boneCtl": "Teclado, control o pantalla táctil · con música · en inglés",
           "newTab": "Abrir en pestaña nueva",
           "stop": "Cerrar juego",
           "frame": "Juego",
@@ -1153,7 +1166,8 @@
           "viajeTech": "Game · 2026",
           "sello": "music · mobile",
           "selloTitle": "Made with Opus 5.5: it has music and also works on a phone",
-          "prep": "In preparation"
+          "prep": "In preparation",
+          "bone": "Anti-gravity racing over the skeleton of a leviathan"
         },
         "forge": {
           "spec": "Earth seen from the surface of the Moon, with real astronomy and the light of the Apollo photographs.",
@@ -1200,6 +1214,7 @@
           "pacCtl": "Keyboard, gamepad or touch screen",
           "upCtl": "Keyboard · computer",
           "glimCtl": "Keyboard, gamepad or touch screen · in English",
+          "boneCtl": "Keyboard, gamepad or touch screen · with music · in English",
           "newTab": "Open in a new tab",
           "stop": "Close game",
           "frame": "Game",
