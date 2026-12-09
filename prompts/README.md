@@ -13,3 +13,4 @@ Prompts limpios para compartir: cada proyecto de Yetzer Lab termina con un promp
 | Chamaeleo Mechanica | chamaeleo-mechanica-v2-es.md, chamaeleo-mechanica-v2-en.md | 2 dic 2026 | ES, EN |
 | Florisuga Mechanica III | florisuga-mechanica-relevo-v4.md | 8 dic 2026 | ES |
 | Viaje cósmico en cinco paradas (en preparación) | movimiento-cosmico-relevo-v4.md | 8 dic 2026 | ES |
+| PAC-PLANETS | pac-planets-relevo-v1.md | 8 dic 2026 | ES |
