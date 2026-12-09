@@ -443,7 +443,12 @@
       background: #000; border: 9px solid var(--text);
       box-shadow: var(--shadow);
     }
-    .game-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .game-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.55)), var(--poster, none) center / cover no-repeat;
+    }
+    .game-stage > .btn { position: relative; }
+    .game-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; }
     /* El escenario es negro en ambos temas: colores fijos a propósito. */
     .game-stage .btn-primary { background: #f3f2ec; color: #22261f; border-color: #f3f2ec; }
     .game-stage .btn-primary:hover { background: #9fc7af; border-color: #9fc7af; color: #132019; }
@@ -887,10 +892,10 @@
       "donateUrl": "",
       // Juegos de la sala de juegos. El primero es el que aparece elegido.
       "games": [
-        { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html" },
-        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html" },
-        { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html" },
-        { "id": "bonewake", "name": "BONEWAKE", "url": "juegos/bonewake/index.html" }
+        { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html", "poster": "img/muro/pac-planets.jpg" },
+        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html", "poster": "img/muro/upfall.jpg" },
+        { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html", "poster": "img/muro/glim.jpg" },
+        { "id": "bonewake", "name": "BONEWAKE", "url": "juegos/bonewake/index.html", "poster": "img/muro/bonewake.jpg" }
       ],
       // Ejemplo: { "title": "Nombre de la canción", "url": "https://…", "platform": "Spotify" }
       // "url" también puede ser un archivo del sitio, p. ej. "suena/cancion.mp3".
@@ -1481,7 +1486,14 @@
         b.setAttribute('aria-pressed', String(b.getAttribute('data-game') === id));
       });
       updateGameLabels();
+      setPoster();
     }
+    // La portada del juego elegido detrás del botón «Jugar», para que el escenario no se vea vacío.
+    function setPoster() {
+      var stage = document.getElementById('game-stage');
+      if (stage) stage.style.setProperty('--poster', game.poster ? 'url("' + game.poster + '")' : 'none');
+    }
+    setPoster();
     gameNewTab.href = game.url;
 
     // Aviso "Cargando…" dentro del escenario mientras baja el juego (810 KB).
