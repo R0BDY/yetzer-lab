@@ -95,6 +95,16 @@
     details { margin: 6px 0 10px; }
     summary { cursor: pointer; font-family: var(--font-mono); font-size: .85rem; color: var(--accent); }
     pre { margin: 10px 0 0; max-height: 60vh; overflow: auto; padding: 16px; background: var(--surface); border: 1px solid var(--border); font-family: var(--font-mono); font-size: .78rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+    /* Galería de cada prompt: imágenes grandes, más anchas que el texto */
+    .gal { width: min(1100px, calc(100vw - 48px)); margin: 14px 0 16px 50%; transform: translateX(-50%); display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+    .gal figure { margin: 0; min-width: 0; }
+    .gal figure:first-child { grid-column: 1 / -1; }
+    .gal figure:only-child { grid-column: 1 / -1; }
+    .gal a { display: block; border: 7px solid var(--text); background: var(--surface); padding: 5px; }
+    .gal img { display: block; width: 100%; height: auto; }
+    .gal figcaption { margin-top: 6px; font-style: italic; font-size: .85rem; color: var(--text-muted); }
+    .gal figcaption .mono { font-family: var(--font-mono); font-style: normal; font-size: .7rem; margin-right: 8px; }
+    @media (max-width: 600px) { .gal { width: calc(100vw - 32px); grid-template-columns: 1fr; } }
     .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--font-mono); font-size: .8rem; }
     .note { margin-top: 40px; font-style: italic; }
     footer { border-top: 1px solid var(--text); padding: 24px 0; color: var(--text-muted); font-family: var(--font-mono); font-size: .75rem; }
@@ -130,6 +140,9 @@
         <h2>Yetzer Lab</h2>
         <p class="meta"><span data-i18n="p0t">Sitio · HTML, CSS y JS</span><span>ES</span><span data-i18n="p0f">14 nov 2026</span></p>
         <p data-i18n="p0d">El primer encargo: el sitio estático con sus ocho cuartos.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/portada.jpg" target="_blank" rel="noopener"><img src="img/prompts/portada.jpg" width="1600" height="900" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_portada">El recibidor convertido en galería, en acuarela</span></figcaption></figure>
+        </div>
         <details data-src="prompts/yetzer-lab-sitio.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/yetzer-lab-sitio.md" download><span data-i18n="dl">Descargar</span> · 1 KB</a></p>
       </article>
@@ -137,6 +150,11 @@
         <h2>UPFALL</h2>
         <p class="meta"><span data-i18n="p1t">Juego · WebGL</span><span>EN</span><span data-i18n="p1f">28 nov 2026</span></p>
         <p data-i18n="p1d">Carrera de naves antigravedad con caídas y loops. Brief v3.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/upfall-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/upfall-1.jpg" width="1600" height="892" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_upfall_1">La gran caída</span></figcaption></figure>
+          <figure><a href="img/prompts/upfall-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/upfall-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_upfall_2">Ojo de aguja</span></figcaption></figure>
+          <figure><a href="img/prompts/upfall-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/upfall-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_upfall_3">Última caída, tormenta</span></figcaption></figure>
+        </div>
         <details data-src="prompts/upfall-brief-v3.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/upfall-brief-v3.md" download><span data-i18n="dl">Descargar</span> · 58 KB</a></p>
       </article>
@@ -144,6 +162,11 @@
         <h2>Florisuga mellivora</h2>
         <p class="meta"><span data-i18n="p2t">Estudio 3D</span><span>EN</span><span data-i18n="p2f">28 nov 2026</span></p>
         <p data-i18n="p2d">El colibrí mecánico que se arma y desarma. Brief v2.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/florisuga-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga-1.jpg" width="1600" height="892" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_florisuga_1">Ala en vuelo, macro</span></figcaption></figure>
+          <figure><a href="img/prompts/florisuga-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_florisuga_2">Ventana al tórax</span></figcaption></figure>
+          <figure><a href="img/prompts/florisuga-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_florisuga_3">Iridiscencia</span></figcaption></figure>
+        </div>
         <details data-src="prompts/florisuga-mechanica-brief-v2.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/florisuga-mechanica-brief-v2.md" download><span data-i18n="dl">Descargar</span> · 109 KB</a></p>
       </article>
@@ -151,6 +174,11 @@
         <h2>SPEC · Earth from Moon</h2>
         <p class="meta"><span data-i18n="p3t">Simulador 3D</span><span>ES</span><span data-i18n="p3f">28 nov 2026</span></p>
         <p data-i18n="p3d">La Tierra vista desde la Luna. Prompt de relevo v2, cuando ya quedó unida al simulador.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/spec-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/spec-1.jpg" width="1600" height="890" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_spec_1">Desde la Luna</span></figcaption></figure>
+          <figure><a href="img/prompts/spec-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/spec-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_spec_2">Regolito y cielo negro</span></figcaption></figure>
+          <figure><a href="img/prompts/spec-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/spec-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_spec_3">Nuestro hogar</span></figcaption></figure>
+        </div>
         <details data-src="prompts/earth-from-moon-relevo-v2.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/earth-from-moon-relevo-v2.md" download><span data-i18n="dl">Descargar</span> · 15 KB</a></p>
       </article>
@@ -158,6 +186,11 @@
         <h2>El Sistema Solar en la Vía Láctea</h2>
         <p class="meta"><span data-i18n="p4t">Simulador 3D</span><span>ES</span><span data-i18n="p4f">2 dic 2026</span></p>
         <p data-i18n="p4d">El viaje de cinco paradas, de la Tierra a la galaxia. Prompt de relevo v1.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/sistema-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/sistema-1.jpg" width="1200" height="668" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_sistema_1">La galaxia gira</span></figcaption></figure>
+          <figure><a href="img/prompts/sistema-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/sistema-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_sistema_2">El Sol viaja</span></figcaption></figure>
+          <figure><a href="img/prompts/sistema-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/sistema-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_sistema_3">Cómo gira el Sistema Solar</span></figcaption></figure>
+        </div>
         <details data-src="prompts/sistema-solar-relevo-v1.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/sistema-solar-relevo-v1.md" download><span data-i18n="dl">Descargar</span> · 9 KB</a></p>
       </article>
@@ -165,6 +198,11 @@
         <h2>GLIM · el viaje</h2>
         <p class="meta"><span data-i18n="p5t">Juego · Three.js</span><span>EN</span><span data-i18n="p5f">2 dic 2026</span></p>
         <p data-i18n="p5d">El Pac-Man que viaja: seis planetas diminutos en un sistema que cruza la galaxia.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/glim-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/glim-1.jpg" width="1400" height="780" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_glim_1">The Machine</span></figcaption></figure>
+          <figure><a href="img/prompts/glim-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/glim-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_glim_2">El quinto mundo</span></figcaption></figure>
+          <figure><a href="img/prompts/glim-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/glim-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_glim_3">Six Small Worlds</span></figcaption></figure>
+        </div>
         <details data-src="prompts/glim-viaje-brief.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/glim-viaje-brief.md" download><span data-i18n="dl">Descargar</span> · 91 KB</a></p>
       </article>
@@ -172,6 +210,11 @@
         <h2>Chamaeleo Mechanica</h2>
         <p class="meta"><span data-i18n="p6t">Estudio 3D</span><span>ES · EN</span><span data-i18n="p6f">2 dic 2026</span></p>
         <p data-i18n="p6d">Un camaleón mecánico, estudio anatómico. Brief v2, en español y en inglés.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/camaleon-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/camaleon-1.jpg" width="1600" height="892" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_camaleon_1">Camaleón II: cuerpo entero, cubierto de escamas</span></figcaption></figure>
+          <figure><a href="img/prompts/camaleon-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/camaleon-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_camaleon_2">Camaleón II: colores de peligro</span></figcaption></figure>
+          <figure><a href="img/prompts/camaleon-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/camaleon-3.jpg" width="1600" height="890" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_camaleon_3">El primer camaleón: el ojo, una torreta con escala graduada</span></figcaption></figure>
+        </div>
         <details data-src="prompts/chamaeleo-mechanica-v2-es.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/chamaeleo-mechanica-v2-es.md" download>ES · 75 KB</a><a href="prompts/chamaeleo-mechanica-v2-en.md" download>EN · 64 KB</a></p>
       </article>
@@ -179,6 +222,11 @@
         <h2>Florisuga Mechanica III</h2>
         <p class="meta"><span data-i18n="p7t">Estudio 3D · Opus 5.5</span><span>ES</span><span data-i18n="p7f">8 dic 2026</span></p>
         <p data-i18n="p7d">El colibrí mecánico en su tercera construcción, ya con música. Prompt de relevo v4: para continuarlo y mejorarlo.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/florisuga3-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga3-1.jpg" width="1600" height="892" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_florisuga3_1">Ala en vuelo, macro</span></figcaption></figure>
+          <figure><a href="img/prompts/florisuga3-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga3-2.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_florisuga3_2">Plumaje iridiscente</span></figcaption></figure>
+          <figure><a href="img/prompts/florisuga3-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/florisuga3-3.jpg" width="783" height="454" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_florisuga3_3">Sobre fondo marfil</span></figcaption></figure>
+        </div>
         <details data-src="prompts/florisuga-mechanica-relevo-v4.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/florisuga-mechanica-relevo-v4.md" download><span data-i18n="dl">Descargar</span> · 20 KB</a></p>
       </article>
@@ -186,6 +234,11 @@
         <h2 data-i18n="p8h">Viaje cósmico en cinco paradas</h2>
         <p class="meta"><span data-i18n="p8t">Simulador 3D · Opus 5.5 · en preparación</span><span>ES</span><span data-i18n="p8f">8 dic 2026</span></p>
         <p data-i18n="p8d">Cómo nos movemos en el cosmos, de la Tierra a la galaxia, a escala real y también en el celular. Prompt de relevo v4. La pieza todavía está en preparación.</p>
+        <div class="gal">
+          <figure><a href="img/prompts/cosmico-1.jpg" target="_blank" rel="noopener"><img src="img/prompts/cosmico-1.jpg" width="1180" height="658" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 1</span><span data-i18n="g_cosmico_1">La Tierra en movimiento</span></figcaption></figure>
+          <figure><a href="img/prompts/cosmico-2.jpg" target="_blank" rel="noopener"><img src="img/prompts/cosmico-2.jpg" width="602" height="350" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 2</span><span data-i18n="g_cosmico_2">Saturno, de visita</span></figcaption></figure>
+          <figure><a href="img/prompts/cosmico-3.jpg" target="_blank" rel="noopener"><img src="img/prompts/cosmico-3.jpg" width="709" height="412" loading="lazy" alt=""></a><figcaption><span class="mono">Fig. 3</span><span data-i18n="g_cosmico_3">La galaxia gira</span></figcaption></figure>
+        </div>
         <details data-src="prompts/movimiento-cosmico-relevo-v4.md"><summary data-i18n="read">Leer el prompt</summary><pre tabindex="0"></pre></details>
         <p class="links"><a href="prompts/movimiento-cosmico-relevo-v4.md" download><span data-i18n="dl">Descargar</span> · 20 KB</a></p>
       </article>
@@ -239,7 +292,32 @@
         "p8h": "Viaje cósmico en cinco paradas",
         "p8d": "Cómo nos movemos en el cosmos, de la Tierra a la galaxia, a escala real y también en el celular. Prompt de relevo v4. La pieza todavía está en preparación.",
         "p8t": "Simulador 3D · Opus 5.5 · en preparación",
-        "p8f": "8 dic 2026"
+        "p8f": "8 dic 2026",
+        "g_portada": "El recibidor convertido en galería, en acuarela",
+        "g_upfall_1": "La gran caída",
+        "g_upfall_2": "Ojo de aguja",
+        "g_upfall_3": "Última caída, tormenta",
+        "g_florisuga_1": "Ala en vuelo, macro",
+        "g_florisuga_2": "Ventana al tórax",
+        "g_florisuga_3": "Iridiscencia",
+        "g_spec_1": "Desde la Luna",
+        "g_spec_2": "Regolito y cielo negro",
+        "g_spec_3": "Nuestro hogar",
+        "g_sistema_1": "La galaxia gira",
+        "g_sistema_2": "El Sol viaja",
+        "g_sistema_3": "Cómo gira el Sistema Solar",
+        "g_glim_1": "The Machine",
+        "g_glim_2": "El quinto mundo",
+        "g_glim_3": "Six Small Worlds",
+        "g_camaleon_1": "Camaleón II: cuerpo entero, cubierto de escamas",
+        "g_camaleon_2": "Camaleón II: colores de peligro",
+        "g_camaleon_3": "El primer camaleón: el ojo, una torreta con escala graduada",
+        "g_florisuga3_1": "Ala en vuelo, macro",
+        "g_florisuga3_2": "Plumaje iridiscente",
+        "g_florisuga3_3": "Sobre fondo marfil",
+        "g_cosmico_1": "La Tierra en movimiento",
+        "g_cosmico_2": "Saturno, de visita",
+        "g_cosmico_3": "La galaxia gira"
       },
       "en": {
         "doc": "Origin prompts · Yetzer Lab",
@@ -281,7 +359,32 @@
         "p8h": "Cosmic journey in five stops",
         "p8d": "How we move through the cosmos, from Earth to the galaxy, at real scale and on phones too. Handoff prompt v4. The piece is still in preparation.",
         "p8t": "3D simulator · Opus 5.5 · in preparation",
-        "p8f": "8 Dec 2026"
+        "p8f": "8 Dec 2026",
+        "g_portada": "The hall turned into a gallery, in watercolour",
+        "g_upfall_1": "The big drop",
+        "g_upfall_2": "Eye of the needle",
+        "g_upfall_3": "Last drop, storm",
+        "g_florisuga_1": "Wing in flight, macro",
+        "g_florisuga_2": "A window into the thorax",
+        "g_florisuga_3": "Iridescence",
+        "g_spec_1": "From the Moon",
+        "g_spec_2": "Regolith and black sky",
+        "g_spec_3": "Our home",
+        "g_sistema_1": "The galaxy turns",
+        "g_sistema_2": "The Sun travels",
+        "g_sistema_3": "How the Solar System turns",
+        "g_glim_1": "The Machine",
+        "g_glim_2": "The fifth world",
+        "g_glim_3": "Six Small Worlds",
+        "g_camaleon_1": "Chameleon II: the whole body, covered in scales",
+        "g_camaleon_2": "Chameleon II: danger colours",
+        "g_camaleon_3": "The first chameleon: the eye, a turret with a graduated scale",
+        "g_florisuga3_1": "Wing in flight, macro",
+        "g_florisuga3_2": "Iridescent plumage",
+        "g_florisuga3_3": "On an ivory backdrop",
+        "g_cosmico_1": "The Earth in motion",
+        "g_cosmico_2": "Visiting Saturn",
+        "g_cosmico_3": "The galaxy turns"
       }
     };
 
