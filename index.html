@@ -893,7 +893,7 @@
       // Juegos de la sala de juegos. El primero es el que aparece elegido.
       "games": [
         { "id": "pac", "name": "PAC-PLANETS", "url": "juegos/pacman/index.html", "poster": "img/muro/pac-planets.jpg" },
-        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html", "poster": "img/muro/upfall.jpg" },
+        { "id": "upfall", "name": "UPFALL", "url": "juegos/upfall/index.html", "mobile": false, "poster": "img/muro/upfall.jpg" },
         { "id": "glim", "name": "GLIM", "url": "juegos/glim/index.html", "poster": "img/muro/glim.jpg" },
         { "id": "bonewake", "name": "BONEWAKE", "url": "juegos/bonewake/index.html", "poster": "img/muro/bonewake.jpg" }
       ],
@@ -1027,6 +1027,7 @@
           "pick": "Elige un juego",
           "pacCtl": "Teclado, control o pantalla táctil",
           "upCtl": "Teclado · computadora",
+          "needsKeyboard": "UPFALL se juega con teclado: ábrelo en una computadora.",
           "glimCtl": "Teclado, control o pantalla táctil · en inglés",
           "boneCtl": "Teclado, control o pantalla táctil · con música · en inglés",
           "newTab": "Abrir en pestaña nueva",
@@ -1184,6 +1185,7 @@
           "pick": "Choose a game",
           "pacCtl": "Keyboard, gamepad or touch screen",
           "upCtl": "Keyboard · computer",
+          "needsKeyboard": "UPFALL is played with a keyboard: open it on a computer.",
           "glimCtl": "Keyboard, gamepad or touch screen · in English",
           "boneCtl": "Keyboard, gamepad or touch screen · with music · in English",
           "newTab": "Open in a new tab",
@@ -1559,8 +1561,18 @@
         } catch (e) {}
       });
     }
+    // En el celular el juego se abre en su propia página, a pantalla completa:
+    // dentro del marco quedaba un recuadro chico y los controles táctiles no cabían.
+    function isPhone() {
+      return window.matchMedia && window.matchMedia('(pointer: coarse) and (max-width: 1024px), (pointer: coarse) and (max-height: 600px)').matches;
+    }
     function startGame() {
       clearStatus(gameMsg);
+      if (isPhone()) {
+        if (game.mobile === false) { setStatus(gameMsg, 'game.needsKeyboard', 'warn'); return; }
+        location.href = game.url;
+        return;
+      }
       // Abierto desde disco (file:) no se puede comprobar: se carga directo.
       if (location.protocol === 'file:') { mountGame(); return; }
       // Respuesta inmediata al clic: el botón deja su lugar al aviso "Cargando…".
