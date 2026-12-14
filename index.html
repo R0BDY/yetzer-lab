@@ -137,9 +137,13 @@
     .lang-btn span.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; }
     .lang-btn .sep { opacity: .6; }
     .menu-btn { display: none; }
+    .nav-tools { display: none; }
 
     @media (max-width: 78em) { .brand-motto { display: none; } }
-    @media (max-width: 66em) {
+    /* Menú plegado detrás de ☰: pantallas angostas y cualquier pantalla táctil, aunque el navegador diga que es
+       ancha (vista de escritorio del celular, tabletas). */
+    @media (max-width: 66em), (hover: none) and (pointer: coarse) {
+      .brand-motto { display: none; }
       .menu-btn { display: inline-flex; }
       .controls { margin-left: auto; }
       .nav {
@@ -157,6 +161,16 @@
       .nav a { padding: 12px 0; font-size: .95rem; border-bottom: 1px solid var(--border); }
       .nav a[aria-current="page"] { border-bottom-color: var(--brass); }
     }
+    /* En el celular, ES/EN y el tema también van dentro del menú (el código los mueve a .nav-tools); en la barra
+       quedan solo la marca y ☰. Botones de 44 px para el dedo. */
+    @media (max-width: 40em), (hover: none) and (pointer: coarse) {
+      .menu-btn { width: 44px; height: 44px; }
+      .nav ul { padding-bottom: 6px; }
+      .nav-tools { display: flex; align-items: center; gap: 10px; padding: 12px 24px 18px; }
+      .nav-tools-label { margin-right: auto; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--text-muted); }
+      .nav-tools .lang-btn, .nav-tools .icon-btn { height: 44px; }
+      .nav-tools .icon-btn { width: 44px; }
+    }
     @media (max-width: 420px) {
       .wrap { padding: 0 16px; }
       .bar { gap: 8px; }
@@ -165,6 +179,7 @@
       .brand-mark { width: 28px; height: 28px; }
       .lang-btn { padding: 0 8px; }
       .nav ul { padding: 8px 16px 16px; }
+      .nav-tools { padding: 12px 16px 16px; }
     }
 
     /* ---------- Vistas ---------- */
@@ -531,6 +546,7 @@
           <li><a href="#creemos-juntos" data-i18n="nav.creemos">Creemos juntos</a></li>
           <li><a href="#se-parte" data-i18n="nav.separte">Sé parte</a></li>
         </ul>
+        <div class="nav-tools" id="nav-tools"><span class="nav-tools-label" data-i18n="ui.tools">Idioma y tema</span></div>
       </nav>
 
       <div class="controls">
@@ -937,7 +953,8 @@
           "toDark": "Cambiar a tema oscuro",
           "toLang": "ES / EN — Cambiar idioma a inglés",
           "openMenu": "Abrir menú",
-          "closeMenu": "Cerrar menú"
+          "closeMenu": "Cerrar menú",
+          "tools": "Idioma y tema"
         },
         "home": {
           "plate": "Lámina 001",
@@ -1097,7 +1114,8 @@
           "toDark": "Switch to dark theme",
           "toLang": "ES / EN — Switch language to Spanish",
           "openMenu": "Open menu",
-          "closeMenu": "Close menu"
+          "closeMenu": "Close menu",
+          "tools": "Language and theme"
         },
         "home": {
           "plate": "Plate 001",
@@ -1322,6 +1340,19 @@
       nav.classList.toggle('open', open);
       updateMenuLabel();
     }
+    // En el celular, ES/EN y el tema se mudan dentro del menú; en pantallas grandes vuelven a la barra.
+    var navTools = document.getElementById('nav-tools');
+    var controls = document.querySelector('.controls');
+    var toolsMQ = window.matchMedia('(max-width: 40em), (hover: none) and (pointer: coarse)');
+    function placeTools() {
+      var host = toolsMQ.matches ? navTools : controls;
+      var before = toolsMQ.matches ? null : menuBtn;
+      host.insertBefore(langBtn, before);
+      host.insertBefore(themeBtn, before);
+    }
+    placeTools();
+    if (toolsMQ.addEventListener) toolsMQ.addEventListener('change', placeTools);
+    else if (toolsMQ.addListener) toolsMQ.addListener(placeTools);
 
     /* ---------- Vistas (navegación por hash) ---------- */
     var currentView = 'inicio';
