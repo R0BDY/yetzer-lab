@@ -448,6 +448,54 @@ body.luna-sin-interfaz #panel-vista { display: none; }
 body.luna-inmersiva #selector, body.luna-inmersiva #contador, body.luna-inmersiva #panel-vista,
 body.luna-inmersiva #debug { display: none; }
 #error-carga .causa { color: var(--texto-2); font-size: 12.5px; font-family: var(--mono); word-break: break-word; }
+/* ================================================== celular: paneles plegables
+   En pantallas chicas los cuatro paneles (y los dos de la parada 2) se encimaban. Aquí cada uno se pliega en un
+   botón; solo uno se abre a la vez, a todo lo ancho y con desplazamiento propio. En la computadora no cambia nada. */
+.pl-chip { display: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  .pl-chip {
+    display: inline-flex; position: fixed; z-index: 15; min-height: 40px; padding: 6px 12px; gap: 6px;
+    background: var(--panel); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: 13px;
+  }
+  .pl-chip::after { content: '▾'; color: var(--texto-2); }
+  /* En pantallas táctiles el «hover» se queda pegado tras tocar: solo se ilumina el que está abierto */
+  .pl-chip:not([aria-expanded="true"]):hover { background: var(--panel); border-color: var(--panel-borde); }
+  .pl-chip[aria-expanded="true"] { border-color: var(--cian); background: rgba(8, 40, 52, 0.85); color: #FFFFFF; }
+  .pl-chip[aria-expanded="true"]::after { content: '▴'; color: var(--cian); }
+  #pl-selector { top: 8px; left: 8px; }
+  #pl-contador { top: 8px; right: 8px; }
+  #pl-telemetria { top: 8px; left: 50%; transform: translateX(-50%); display: none; }
+  body.en-luna #pl-telemetria { display: inline-flex; }
+  #pl-vista { bottom: 8px; left: 8px; }
+  #pl-controles { bottom: 8px; right: 8px; }
+  body.luna-inmersiva .pl-chip, body.luna-sin-interfaz .pl-chip { display: none; }
+
+  #selector, #contador, #panel-vista, #controles, #luna .luna-panel { display: none; }
+  body.pl-selector #selector {
+    display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+    top: 56px; left: 8px; right: 8px; transform: none; max-width: none;
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto;
+  }
+  body.pl-contador #contador { display: block; top: 56px; left: 8px; right: 8px; min-width: 0; }
+  body.pl-vista #panel-vista, body.en-luna.pl-vista #panel-vista {
+    display: block; left: 8px; right: 8px; bottom: 56px; width: auto; max-width: none;
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto;
+  }
+  body.pl-controles #controles {
+    display: grid; left: 8px; right: 8px; bottom: 56px; width: auto;
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px);
+  }
+  /* La parada 2 acomoda sus paneles por código (estilo en línea); en el celular manda esta regla */
+  body.en-luna.pl-controles #controles { display: none; }
+  body.en-luna.pl-telemetria #luna #luna-panel-telemetria,
+  body.en-luna.pl-controles #luna #luna-panel-controles {
+    display: block; left: 8px; right: 8px; width: auto;
+    max-height: calc(100vh - 120px) !important; max-height: calc(100dvh - 120px) !important;
+  }
+  body.en-luna.pl-telemetria #luna #luna-panel-telemetria { top: 56px !important; bottom: auto; }
+  body.en-luna.pl-controles #luna #luna-panel-controles { top: auto !important; bottom: 56px; }
+}
 </style>
 </head>
 <body>
@@ -495,6 +543,13 @@ body.luna-inmersiva #debug { display: none; }
     <button id="btn-acerca" class="btn" type="button">Acerca de y fuentes</button>
   </div>
 </section>
+
+<!-- Celular: botones que pliegan y despliegan cada panel (solo se ven en pantallas chicas) -->
+<button id="pl-selector" class="btn pl-chip" type="button" aria-controls="selector" aria-expanded="false">Paradas</button>
+<button id="pl-telemetria" class="btn pl-chip" type="button" aria-controls="luna-panel-telemetria" aria-expanded="false">Telemetría</button>
+<button id="pl-contador" class="btn pl-chip" type="button" aria-controls="contador" aria-expanded="false">Contador</button>
+<button id="pl-vista" class="btn pl-chip" type="button" aria-controls="panel-vista" aria-expanded="false">La parada</button>
+<button id="pl-controles" class="btn pl-chip" type="button" aria-controls="controles" aria-expanded="false">Controles</button>
 
 <div id="aviso" class="panel" role="status" hidden>Generando…</div>
 
@@ -11015,6 +11070,39 @@ function arrancar() {
 }
 
 arrancar();
+})();
+</script>
+<script>
+// Celular: un solo panel abierto a la vez (los demás quedan plegados en su botón). Las clases pl-* solo tienen
+// efecto dentro de la regla para pantallas chicas; en la computadora no cambian nada.
+(function () {
+  var nombres = ['selector', 'contador', 'telemetria', 'vista', 'controles'];
+  var abierto = 'vista';
+  function aplicar() {
+    nombres.forEach(function (n) {
+      document.body.classList.toggle('pl-' + n, abierto === n);
+      document.getElementById('pl-' + n).setAttribute('aria-expanded', String(abierto === n));
+    });
+    // En la parada 2 los controles son los de la Luna
+    document.getElementById('pl-controles').setAttribute('aria-controls',
+      document.body.classList.contains('en-luna') ? 'luna-panel-controles' : 'controles');
+  }
+  nombres.forEach(function (n) {
+    document.getElementById('pl-' + n).addEventListener('click', function () {
+      abierto = abierto === n ? null : n;
+      aplicar();
+    });
+  });
+  // Al elegir una parada (o Anterior / Siguiente) se cierra la lista y se abre la ficha de la parada
+  document.getElementById('selector').addEventListener('click', function (e) {
+    if (abierto === 'selector' && e.target.closest('button')) { abierto = 'vista'; aplicar(); }
+  });
+  // Si la parada 2 se deja con la telemetría abierta, al salir de ella vuelve la ficha
+  new MutationObserver(function () {
+    if (abierto === 'telemetria' && !document.body.classList.contains('en-luna')) abierto = 'vista';
+    aplicar();
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  aplicar();
 })();
 </script>
 </body>
