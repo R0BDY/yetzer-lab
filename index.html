@@ -408,6 +408,7 @@
     .empty { margin: 0; color: var(--text-muted); font-style: italic; }
     .cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; margin-top: 36px; }
     .cols .panel { margin-top: 0; }
+    .col-stack { display: grid; gap: 20px; align-content: start; min-width: 0; }
 
     /* Suena */
     .song-list, .supporters { list-style: none; margin: 0; padding: 0; }
@@ -823,6 +824,7 @@
               <p class="consent"><span data-i18n="form.consent">Al enviar aceptas nuestro</span> <a href="privacidad.html" target="_blank" rel="noopener" data-i18n="footer.privacy">aviso de privacidad</a>.</p>
             </form>
           </div>
+          <div class="col-stack">
           <div class="panel">
             <h2 data-i18n="news.title">Recibe novedades</h2>
             <p data-i18n="news.intro">Deja tu correo y te avisamos cuando haya algo nuevo en el taller.</p>
@@ -838,6 +840,11 @@
               <p class="form-status" role="status"></p>
               <p class="consent"><span data-i18n="form.consent">Al enviar aceptas nuestro</span> <a href="privacidad.html" target="_blank" rel="noopener" data-i18n="footer.privacy">aviso de privacidad</a>.</p>
             </form>
+          </div>
+          <figure class="fig">
+            <div class="fig-frame"><img src="img/creemos/taller-1600.jpg" srcset="img/creemos/taller-900.jpg 900w, img/creemos/taller-1600.jpg 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="900" loading="lazy" data-i18n-attr="alt:news.figAlt" alt="Acuarela del taller: una pastora belga echada junto al banco de herramientas, el estudio de música detrás del vidrio, el mar al fondo y, a la derecha, un cuarto con robots."></div>
+            <figcaption><span class="mono">Fig. 2</span><span data-i18n="news.fig">El taller, donde se crea</span></figcaption>
+          </figure>
           </div>
         </div>
       </div>
@@ -1044,7 +1051,9 @@
         "news": {
           "title": "Recibe novedades",
           "intro": "Deja tu correo y te avisamos cuando haya algo nuevo en el taller.",
-          "send": "Registrarme"
+          "send": "Registrarme",
+          "fig": "El taller, donde se crea",
+          "figAlt": "Acuarela del taller: una pastora belga echada junto al banco de herramientas, el estudio de música detrás del vidrio, el mar al fondo y, a la derecha, un cuarto con robots."
         },
         "form": {
           "name": "Nombre",
@@ -1202,7 +1211,9 @@
         "news": {
           "title": "Get updates",
           "intro": "Leave your email and we'll let you know when there's something new.",
-          "send": "Sign me up"
+          "send": "Sign me up",
+          "fig": "The workshop, where things get made",
+          "figAlt": "Watercolour of the workshop: a Belgian shepherd lying by the tool bench, the music studio behind the glass, the sea in the background and, on the right, a room with robots."
         },
         "form": {
           "name": "Name",
