@@ -425,6 +425,19 @@
     .cols .panel { margin-top: 0; }
     .col-stack { display: grid; gap: 20px; align-content: start; min-width: 0; }
 
+    /* Comparte: libro para colorear */
+    .samples { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .sample { margin: 0; }
+    .sample-page {
+      aspect-ratio: 3 / 4; border: 2px dashed var(--text-muted); background: var(--bg-soft);
+      display: grid; place-items: center; text-align: center; padding: 10px;
+      font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .sample figcaption { margin-top: 8px; font-size: .9rem; }
+    .book-list { margin: 0 0 18px; padding-left: 1.2em; }
+    .book-list li { margin: 4px 0; }
+    .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
     /* Suena */
     .song-list, .supporters { list-style: none; margin: 0; padding: 0; }
     .song-list a {
@@ -688,6 +701,11 @@
           <ul class="song-list" id="song-list" hidden></ul>
           <p class="empty" id="song-empty" data-i18n="songs.empty">Aquí aparecerán los enlaces a las canciones. Muy pronto.</p>
         </div>
+        <div class="panel">
+          <h2 data-i18n="maker.title">Haz tu propia canción</h2>
+          <p data-i18n="maker.body">Maker Atlas arma el prompt para Suno: eliges el tipo de música y el subgénero o una mezcla, y te da la receta completa con letra.</p>
+          <a class="btn btn-primary" href="forja/maker-atlas/" target="_blank" rel="noopener" data-i18n="maker.cta">Abrir Maker Atlas</a>
+        </div>
       </div>
     </section>
 
@@ -699,9 +717,22 @@
           <h1 data-i18n="nav.comparte">Comparte</h1>
           <p data-i18n="cards.comparte">Recursos y aprendizajes para llevar.</p>
         </div>
-        <div class="notice">
-          <strong data-i18n="soon.title">Próximamente</strong>
-          <p data-i18n="soon.body">Estamos preparando esta sección. Vuelve pronto.</p>
+        <div class="panel" id="libro-colorear">
+          <h2 data-i18n="book.title">¡Súbete al arca!</h2>
+          <p data-i18n="book.lead">Un libro para colorear en familia: animalitos que suben al arca de Noé y se apilan unos en otros para lograr lo que solos no pueden. Juntos llegamos más alto.</p>
+          <ul class="book-list">
+            <li data-i18n="book.p1">Cada escena viene en dos versiones: la peque, con líneas gruesas para niños de 3 a 6 años, y la grande, con detalle para adultos.</li>
+            <li data-i18n="book.p2">Los personajes se recortan y se apilan como un juguete.</li>
+            <li data-i18n="book.p3">Una catarina se esconde en todas las páginas. ¿La encuentras?</li>
+          </ul>
+          <h3 data-i18n="book.sampleTitle">Muestra gratis para imprimir</h3>
+          <ul class="samples">
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s1">1 · La primera torre</figcaption></figure></li>
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s2">2 · Uno de pilón</figcaption></figure></li>
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s8">8 · La torre más alta</figcaption></figure></li>
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.cut">Recortables para apilar</figcaption></figure></li>
+          </ul>
+          <a class="btn btn-ghost" href="#comparte" aria-disabled="true" data-i18n="book.pdf">Descargar la muestra (PDF): muy pronto</a>
         </div>
       </div>
     </section>
@@ -753,6 +784,12 @@
           <p data-i18n="cards.forja">Herramientas y proyectos en construcción.</p>
         </div>
         <ul class="wall forge-wall">
+          <li class="piece">
+            <a href="forja/maker-atlas/" target="_blank" rel="noopener">
+              <div class="canvas art-sim"><img src="img/muro/maker-atlas.jpg" alt="" width="800" height="600" loading="lazy"><span class="act" data-i18n="forge.maAct">▶ Generar</span></div>
+              <div class="cedula"><b>Maker Atlas</b><span data-i18n="forge.ma">Un generador de prompts para Suno: eliges el tipo de música y el subgénero o una mezcla, y sale la receta completa, con letra, lista para copiar.</span><small><span data-i18n="forge.maTech">Herramienta · Suno v6</span><span>15 dic 2026</span></small></div>
+            </a>
+          </li>
           <li class="piece">
             <a href="forja/camaleon-ii/" target="_blank" rel="noopener">
               <div class="canvas art-flor"><img src="img/muro/camaleon-ii.jpg" alt="" width="800" height="600" loading="lazy"><span class="sello" data-i18n-attr="title:wall.selloTitle" title="Hecho con Opus 5.5: tiene música y se ve también en el celular"><i aria-hidden="true">♪</i><span data-i18n="wall.sello">música · celular</span></span><span class="act" data-i18n="wall.explore">▶ Explorar</span></div>
@@ -1026,7 +1063,29 @@
           "cos": "Cómo nos movemos en el cosmos, en cinco paradas y a escala real: de la Tierra a la galaxia.",
           "newTech3": "Simulador 3D · Opus 5.5",
           "note": "Se abren en una pestaña nueva. Las que llevan el sello ♪ música · celular se hicieron con Opus 5.5: tienen música y se ven también en el celular. Las demás se ven mejor en una computadora.",
-          "prompts": "Prompts de origen: cómo empezó cada proyecto →"
+          "prompts": "Prompts de origen: cómo empezó cada proyecto →",
+          "ma": "Un generador de prompts para Suno: eliges el tipo de música y el subgénero o una mezcla, y sale la receta completa, con letra, lista para copiar.",
+          "maTech": "Herramienta · Suno v6",
+          "maAct": "▶ Generar"
+        },
+        "maker": {
+          "title": "Haz tu propia canción",
+          "body": "Maker Atlas arma el prompt para Suno: eliges el tipo de música y el subgénero o una mezcla, y te da la receta completa con letra.",
+          "cta": "Abrir Maker Atlas"
+        },
+        "book": {
+          "title": "¡Súbete al arca!",
+          "lead": "Un libro para colorear en familia: animalitos que suben al arca de Noé y se apilan unos en otros para lograr lo que solos no pueden. Juntos llegamos más alto.",
+          "p1": "Cada escena viene en dos versiones: la peque, con líneas gruesas para niños de 3 a 6 años, y la grande, con detalle para adultos.",
+          "p2": "Los personajes se recortan y se apilan como un juguete.",
+          "p3": "Una catarina se esconde en todas las páginas. ¿La encuentras?",
+          "sampleTitle": "Muestra gratis para imprimir",
+          "soon": "En preparación",
+          "s1": "1 · La primera torre",
+          "s2": "2 · Uno de pilón",
+          "s8": "8 · La torre más alta",
+          "cut": "Recortables para apilar",
+          "pdf": "Descargar la muestra (PDF): muy pronto"
         },
         "cards": {
           "expresa": "Palabras, imágenes e ideas en voz propia.",
@@ -1187,7 +1246,29 @@
           "cos": "How we move through the cosmos, in five stops and at real scale: from Earth to the galaxy.",
           "newTech3": "3D simulator · Opus 5.5",
           "note": "They open in a new tab. The ones with the ♪ music · mobile stamp were made with Opus 5.5: they have music and also work on a phone. The rest look best on a computer.",
-          "prompts": "Origin prompts: how each project began →"
+          "prompts": "Origin prompts: how each project began →",
+          "ma": "A prompt generator for Suno: pick a kind of music and a subgenre or a blend, and you get the full recipe, lyrics included, ready to copy.",
+          "maTech": "Tool · Suno v6",
+          "maAct": "▶ Generate"
+        },
+        "maker": {
+          "title": "Make your own song",
+          "body": "Maker Atlas builds the prompt for Suno: pick a kind of music and a subgenre or a blend, and it gives you the full recipe with lyrics.",
+          "cta": "Open Maker Atlas"
+        },
+        "book": {
+          "title": "All aboard the ark!",
+          "lead": "A family coloring book: little animals board Noah's ark and stack on top of each other to do what none of them can do alone. Together we reach higher.",
+          "p1": "Every scene comes in two versions: the little one, with bold lines for ages 3 to 6, and the big one, with detail for grown-ups.",
+          "p2": "The characters can be cut out and stacked like a toy.",
+          "p3": "A ladybug hides on every page. Can you find her?",
+          "sampleTitle": "Free printable sample",
+          "soon": "In the works",
+          "s1": "1 · The first tower",
+          "s2": "2 · One more on top",
+          "s8": "8 · The tallest tower",
+          "cut": "Stackable cut-outs",
+          "pdf": "Download the sample (PDF): coming soon"
         },
         "cards": {
           "expresa": "Words, images and ideas in a voice of their own.",
