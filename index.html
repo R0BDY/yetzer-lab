@@ -436,7 +436,8 @@
     .sample figcaption { margin-top: 8px; font-size: .9rem; }
     .book-list { margin: 0 0 18px; padding-left: 1.2em; }
     .book-list li { margin: 4px 0; }
-    .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+    #libro-colorear h3 { margin: 18px 0 10px; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+    .sample-page img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
 
     /* Suena */
     .song-list, .supporters { list-style: none; margin: 0; padding: 0; }
@@ -718,21 +719,20 @@
           <p data-i18n="cards.comparte">Recursos y aprendizajes para llevar.</p>
         </div>
         <div class="panel" id="libro-colorear">
-          <h2 data-i18n="book.title">¡Súbete al arca!</h2>
-          <p data-i18n="book.lead">Un libro para colorear en familia: animalitos que suben al arca de Noé y se apilan unos en otros para lograr lo que solos no pueden. Juntos llegamos más alto.</p>
+          <h2 data-i18n="book.title">Libro para colorear</h2>
+          <p data-i18n="book.lead">Animalitos para colorear en familia, hechos en el taller. Se apilan unos en otros para lograr lo que solos no pueden: juntos llegamos más alto.</p>
           <ul class="book-list">
-            <li data-i18n="book.p1">Cada escena viene en dos versiones: la peque, con líneas gruesas para niños de 3 a 6 años, y la grande, con detalle para adultos.</li>
-            <li data-i18n="book.p2">Los personajes se recortan y se apilan como un juguete.</li>
-            <li data-i18n="book.p3">Una catarina se esconde en todas las páginas. ¿La encuentras?</li>
+            <li data-i18n="book.p1">Líneas gruesas y áreas grandes, pensadas para que los más chicos coloreen con crayola.</li>
           </ul>
-          <h3 data-i18n="book.sampleTitle">Muestra gratis para imprimir</h3>
-          <ul class="samples">
-            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s1">1 · La primera torre</figcaption></figure></li>
-            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s2">2 · Uno de pilón</figcaption></figure></li>
-            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.s8">8 · La torre más alta</figcaption></figure></li>
-            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div><figcaption data-i18n="book.cut">Recortables para apilar</figcaption></figure></li>
+          <h3 data-i18n="book.farm">Granjita</h3>
+          <ul class="samples" id="book-granjita">
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div></figure></li>
           </ul>
-          <a class="btn btn-ghost" href="#comparte" aria-disabled="true" data-i18n="book.pdf">Descargar la muestra (PDF): muy pronto</a>
+          <h3 data-i18n="book.zoo">Zoológico</h3>
+          <ul class="samples" id="book-zoologico">
+            <li><figure class="sample"><div class="sample-page" data-i18n="book.soon">En preparación</div></figure></li>
+          </ul>
+          <p class="empty" data-i18n="book.note">Es un avance: el libro completo para imprimir viene después.</p>
         </div>
       </div>
     </section>
@@ -1074,18 +1074,13 @@
           "cta": "Abrir Maker Atlas"
         },
         "book": {
-          "title": "¡Súbete al arca!",
-          "lead": "Un libro para colorear en familia: animalitos que suben al arca de Noé y se apilan unos en otros para lograr lo que solos no pueden. Juntos llegamos más alto.",
-          "p1": "Cada escena viene en dos versiones: la peque, con líneas gruesas para niños de 3 a 6 años, y la grande, con detalle para adultos.",
-          "p2": "Los personajes se recortan y se apilan como un juguete.",
-          "p3": "Una catarina se esconde en todas las páginas. ¿La encuentras?",
-          "sampleTitle": "Muestra gratis para imprimir",
+          "title": "Libro para colorear",
+          "lead": "Animalitos para colorear en familia, hechos en el taller. Se apilan unos en otros para lograr lo que solos no pueden: juntos llegamos más alto.",
+          "p1": "Líneas gruesas y áreas grandes, pensadas para que los más chicos coloreen con crayola.",
+          "farm": "Granjita",
+          "zoo": "Zoológico",
           "soon": "En preparación",
-          "s1": "1 · La primera torre",
-          "s2": "2 · Uno de pilón",
-          "s8": "8 · La torre más alta",
-          "cut": "Recortables para apilar",
-          "pdf": "Descargar la muestra (PDF): muy pronto"
+          "note": "Es un avance: el libro completo para imprimir viene después."
         },
         "cards": {
           "expresa": "Palabras, imágenes e ideas en voz propia.",
@@ -1257,18 +1252,13 @@
           "cta": "Open Maker Atlas"
         },
         "book": {
-          "title": "All aboard the ark!",
-          "lead": "A family coloring book: little animals board Noah's ark and stack on top of each other to do what none of them can do alone. Together we reach higher.",
-          "p1": "Every scene comes in two versions: the little one, with bold lines for ages 3 to 6, and the big one, with detail for grown-ups.",
-          "p2": "The characters can be cut out and stacked like a toy.",
-          "p3": "A ladybug hides on every page. Can you find her?",
-          "sampleTitle": "Free printable sample",
+          "title": "Coloring book",
+          "lead": "Little animals to color as a family, made in the workshop. They stack on top of each other to do what none of them can do alone: together we reach higher.",
+          "p1": "Bold lines and big areas, so the little ones can color with crayons.",
+          "farm": "Little farm",
+          "zoo": "Zoo",
           "soon": "In the works",
-          "s1": "1 · The first tower",
-          "s2": "2 · One more on top",
-          "s8": "8 · The tallest tower",
-          "cut": "Stackable cut-outs",
-          "pdf": "Download the sample (PDF): coming soon"
+          "note": "This is a preview: the full printable book comes later."
         },
         "cards": {
           "expresa": "Words, images and ideas in a voice of their own.",
