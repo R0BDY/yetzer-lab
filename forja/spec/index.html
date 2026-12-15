@@ -163,6 +163,16 @@ dialog#ayuda kbd {
 dialog#ayuda p { margin: 0.35em 0; }
 dialog#ayuda .cerrar { float: right; font: inherit; color: var(--texto); background: transparent;
   border: 1px solid var(--borde); border-radius: 4px; padding: 0.2em 0.6em; cursor: pointer; }
+/* Celular: Telemetría arriba y Controles abajo, a todo lo ancho; empiezan plegados (como en la computadora) y solo uno se
+   abre a la vez, así nunca se enciman. Los avisos y el rótulo se apartan de los dos. En la computadora no cambia. */
+@media (max-width: 700px), (max-height: 500px) {
+  #panel-telemetria, #panel-controles { left: 8px; right: 8px; width: auto; }
+  #panel-telemetria { top: 8px; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+  #panel-controles { top: auto; bottom: 8px; max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+  .panel-titulo { min-height: 40px; }
+  #avisos { bottom: 62px; max-width: calc(100vw - 24px); }
+  #rotulo-cine { top: 60px; }
+}
 </style>
 <script type="importmap">
 {
@@ -2854,11 +2864,30 @@ function girarVista(dx, dy) {
   CAM.elevacion = limitar(CAM.elevacion + dy * k, -89, 89);
 }
 
-function zoomRueda(deltaY) {
+function zoomRueda(deltaY, px, py) {
   // Zoom óptico: el FOV cambia de forma multiplicativa entre 3° y 70°; los modos que siguen a la Tierra la siguen.
-  CAM.fov = limitar(CAM.fov * Math.exp(deltaY * 0.0012), CONFIG.fovMin, CONFIG.fovMax);
+  zoomFov(CAM.fov * Math.exp(deltaY * 0.0012), px, py);
+}
+
+// Ángulos (en grados) del punto de pantalla (px, py) respecto al centro de la vista, para un FOV vertical dado
+function anguloEnPantalla(px, py, fov) {
+  const w = DOM.lienzo.clientWidth || window.innerWidth, h = DOM.lienzo.clientHeight || window.innerHeight;
+  const tv = Math.tan(fov * GRAD / 2), th = tv * w / h;
+  return [Math.atan((2 * px / w - 1) * th) / GRAD, Math.atan((1 - 2 * py / h) * tv) / GRAD];
+}
+
+// Cambia el FOV. Con un punto de pantalla (el puntero, o el centro de los dos dedos) el zoom va hacia él: lo que está
+// bajo ese punto se queda bajo él, así se puede seguir acercando a lo que interesa. Los modos que siguen a la
+// Tierra se quedan centrados en ella.
+function zoomFov(fovNuevo, px, py) {
+  const antes = CAM.fov;
+  CAM.fov = limitar(fovNuevo, CONFIG.fovMin, CONFIG.fovMax);
   CAM.fovManual = true;
   if (CAM.transicion) { CAM.transicion = null; if (!CAM.siguiendo) CAM.modo = 'libre'; }
+  if (px === undefined || CAM.siguiendo || CAM.fov === antes) return;
+  const a = anguloEnPantalla(px, py, antes), b = anguloEnPantalla(px, py, CAM.fov);
+  CAM.rumbo = modulo(CAM.rumbo + (a[0] - b[0]), 360);
+  CAM.elevacion = limitar(CAM.elevacion + (a[1] - b[1]), -89, 89);
 }
 
 function moverEnZona(vx, vz, dt) {
@@ -2950,27 +2979,64 @@ function esCampoDeTexto(el) {
 function registrarControles() {
   const lienzo = DOM.lienzo, a = CAM.arrastre;
   lienzo.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Con un dedo (o el ratón) se arrastra el cielo. Con dos dedos, separarlos o juntarlos acerca o aleja hacia el punto
+  // entre ellos, y moverlos juntos arrastra la vista: así, en el celular, se puede acercar y volver a centrar.
+  const dedos = new Map(), pellizco = { activo: false, d: 0, x: 0, y: 0 };
+  const rect = () => lienzo.getBoundingClientRect();
+  const empezarPellizco = () => {
+    const [p, q] = [...dedos.values()];
+    pellizco.activo = true;
+    pellizco.d = Math.max(1, Math.hypot(p.x - q.x, p.y - q.y));
+    pellizco.x = (p.x + q.x) / 2; pellizco.y = (p.y + q.y) / 2;
+  };
   lienzo.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.button !== 2) return;
-    a.activo = true; a.id = e.pointerId; a.x = e.clientX; a.y = e.clientY;
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
     lienzo.setPointerCapture(e.pointerId);
-    lienzo.classList.add('arrastrando');
     lienzo.focus({ preventScroll: true });
+    if (dedos.size === 2) { a.activo = false; empezarPellizco(); return; }
+    if (dedos.size > 2) return;
+    a.activo = true; a.id = e.pointerId; a.x = e.clientX; a.y = e.clientY;
+    lienzo.classList.add('arrastrando');
   });
   lienzo.addEventListener('pointermove', (e) => {
+    const dedo = dedos.get(e.pointerId);
+    if (!dedo) return;
+    dedo.x = e.clientX; dedo.y = e.clientY;
+    if (pellizco.activo && dedos.size === 2) {
+      const [p, q] = [...dedos.values()];
+      const d = Math.max(1, Math.hypot(p.x - q.x, p.y - q.y)), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+      const r = rect();
+      if (mx !== pellizco.x || my !== pellizco.y) girarVista(mx - pellizco.x, my - pellizco.y);
+      if (d !== pellizco.d) zoomFov(CAM.fov * pellizco.d / d, mx - r.left, my - r.top);
+      pellizco.d = d; pellizco.x = mx; pellizco.y = my;
+      return;
+    }
     if (!a.activo || e.pointerId !== a.id) return;
     const dx = e.clientX - a.x, dy = e.clientY - a.y;
     a.x = e.clientX; a.y = e.clientY;
     if (dx !== 0 || dy !== 0) girarVista(dx, dy);
   });
   const soltar = (e) => {
-    if (e.pointerId !== a.id) return;
+    if (!dedos.delete(e.pointerId)) return;
+    if (dedos.size === 2) { empezarPellizco(); return; }
+    pellizco.activo = false;
+    if (dedos.size === 1) {
+      // Queda un dedo: sigue arrastrando desde donde está, sin salto
+      const [id, p] = [...dedos.entries()][0];
+      a.activo = true; a.id = id; a.x = p.x; a.y = p.y;
+      return;
+    }
     a.activo = false;
     lienzo.classList.remove('arrastrando');
   };
   lienzo.addEventListener('pointerup', soltar);
   lienzo.addEventListener('pointercancel', soltar);
-  lienzo.addEventListener('wheel', (e) => { e.preventDefault(); zoomRueda(e.deltaY); }, { passive: false });
+  lienzo.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = rect();
+    zoomRueda(e.deltaY, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
   window.addEventListener('keydown', alPulsarTecla);
   window.addEventListener('keyup', (e) => {
     CAM.teclas.delete(e.code);
@@ -3074,12 +3140,20 @@ function salirDeInmersivo() {
 }
 
 function construirInterfaz() {
-  for (const b of document.querySelectorAll('.panel-titulo')) {
+  // Los paneles empiezan plegados, hasta que el usuario los abre. En el celular, al abrir uno, el otro se pliega
+  const celular = window.matchMedia('(max-width: 700px), (max-height: 500px)');
+  const titulos = document.querySelectorAll('.panel-titulo');
+  const fijarPanel = (b, abrir) => {
+    b.setAttribute('aria-expanded', String(abrir));
+    $(b.getAttribute('aria-controls')).hidden = !abrir;
+  };
+  for (const b of titulos) {
     b.addEventListener('click', () => {
-      const abierto = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!abierto));
-      $(b.getAttribute('aria-controls')).hidden = abierto;
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      if (abrir && celular.matches) for (const o of titulos) if (o !== b) fijarPanel(o, false);
+      fijarPanel(b, abrir);
     });
+    fijarPanel(b, false);
   }
   $('b-reproducir').addEventListener('click', alternarReproduccion);
   $('b-t0').addEventListener('click', () => saltarATiempo(CONFIG.t0));

@@ -289,7 +289,7 @@ body.interfaz-oculta [data-interfaz] { display: none !important; }
 </script>
 </head>
 <body>
-<canvas id="lienzo" tabindex="0" aria-label="Escena 3D. Arrastra para girar la vista; rueda o pellizco para acercar."></canvas>
+<canvas id="lienzo" tabindex="0" aria-label="Escena 3D. Arrastra para girar la vista; con dos dedos o el botón derecho la mueves; rueda o pellizco para acercar hacia donde apuntas."></canvas>
 <div id="velo" aria-hidden="true"></div>
 <div id="etiquetas" aria-label="Etiquetas de la escena"></div>
 
@@ -1274,9 +1274,14 @@ camara.position.set(0, 2, 12);
 const controles = new OrbitControls(camara, lienzo);
 controles.enableDamping = true;
 controles.dampingFactor = 0.08;
-controles.enablePan = false;
 controles.minDistance = 2;
 controles.maxDistance = 400;
+// Zoom hacia el puntero y desplazamiento lateral (botón derecho o dos dedos), pedido de Ro el 14 dic 2026 (decisión
+// 85): acercarse a lo que interesa y volver a centrar. Se encienden en las escenas abiertas y se apagan de cerca de la
+// Tierra y al seguir a un cuerpo con «Viajar a», donde la distancia mínima al objetivo protege el plano cercano.
+controles.zoomToCursor = true;
+function permitirDesplazamiento(si) { controles.enablePan = si; controles.zoomToCursor = si; }
+permitirDesplazamiento(false);
 
 const recursos = { texturaPunto: texturaPunto(true), texturaPuntoDatos: texturaPunto(false) };
 const cieloFondo = crearCieloFondo(recursos.texturaPunto);
@@ -1927,7 +1932,7 @@ const sistema = {
     this.group.visible = true;
     this.halo.visible = true;
     this.visibilidad();
-    controles.enablePan = false;
+    permitirDesplazamiento(!this.cerca() && !this.visita);
     hud.controlDeEscena(this);
   },
   exit() {
@@ -3753,10 +3758,17 @@ const lunaEscena = (() => {
       vista.rumbo -= dxPx * gpp;
       vista.elev = Math.max(-80, Math.min(85, vista.elev + dyPx * gpp));
     },
-    // Zoom óptico de 3° a 70°; en Horizonte y Tierra conserva el seguimiento con el FOV elegido.
-    zoom(factor) {
+    // Zoom óptico de 3° a 70°; en Horizonte y Tierra conserva el seguimiento con el FOV elegido. Con un punto de
+    // pantalla (el puntero, o el centro de los dos dedos) va hacia él: lo que está bajo ese punto se queda ahí (decisión 85).
+    zoom(factor, px, py) {
+      const antes = vista.fov;
       vista.fov = Math.max(3, Math.min(70, vista.fov * factor));
-      if (cam.modo === 'horizonte' || cam.modo === 'tierra') cam.fovManual = vista.fov;
+      if (cam.modo === 'horizonte' || cam.modo === 'tierra') { cam.fovManual = vista.fov; return; }
+      if (px === undefined || vista.fov === antes) return;
+      const w = renderer.domElement.clientWidth || window.innerWidth, h = renderer.domElement.clientHeight || window.innerHeight;
+      const t0 = Math.tan(antes * DEG / 2), t1 = Math.tan(vista.fov * DEG / 2), nx = (2 * px / w - 1) * w / h, ny = 1 - 2 * py / h;
+      vista.rumbo += (Math.atan(nx * t0) - Math.atan(nx * t1)) / DEG;
+      vista.elev = Math.max(-80, Math.min(85, vista.elev + (Math.atan(ny * t0) - Math.atan(ny * t1)) / DEG));
     },
     render() {
       if (url.vista && cam.modo !== 'libre') url.vista = null;
@@ -4262,7 +4274,7 @@ const burbuja = Object.assign(crearEscenaHelio('burbuja', 'La burbuja del Sol', 
     const vUAdia = P.vViento * 86400 / CONFIG.ss.uaKm;
     this.uParker.uK.value = W / vUAdia / (this.real ? 1 : CONFIG.helio.viento.agrandada);
   },
-  enter() { this.group.visible = true; controles.enablePan = false; this.parker.visible = this.parkerVisible; hud.controlDeEscena(this); },
+  enter() { this.group.visible = true; permitirDesplazamiento(true); this.parker.visible = this.parkerVisible; hud.controlDeEscena(this); },
   exit() { this.group.visible = false; for (const e of this.etiq) etiquetas.ocultar(e.el); hud.controlDeEscena(null); },
   update(dtSim) {
     if (!this.listo) return;
@@ -4495,7 +4507,7 @@ const frontera = Object.assign(crearEscenaHelio('frontera', 'La frontera del Sol
     }
     return '';
   },
-  enter() { this.group.visible = true; controles.enablePan = false; this.alCambiarEscala(); },
+  enter() { this.group.visible = true; permitirDesplazamiento(true); this.alCambiarEscala(); },
   exit() { this.group.visible = false; for (const e of this.etiq) etiquetas.ocultar(e.el); this.seleccionar(''); },
   // La región elegida late suavemente (con el reloj real, aunque el tiempo esté en pausa).
   update(dtSim, tSim, tGiro, dtReal) {
@@ -4842,7 +4854,7 @@ const galaxia = {
     tw.az = Math.atan2(V5.x, V5.z); tw.d = d; tw.t = 0; tw.activa = true;
     return this.vista;
   },
-  enter() { this.group.visible = true; controles.enablePan = false; this.vista = 'cenital'; this.tw.activa = false; hud.controlDeEscena(this); },
+  enter() { this.group.visible = true; permitirDesplazamiento(true); this.vista = 'cenital'; this.tw.activa = false; hud.controlDeEscena(this); },
   exit() { this.group.visible = false; this.tw.activa = false; for (const e of this.etiq) etiquetas.ocultar(e.el); hud.controlDeEscena(null); },
   rotacionDestino(m, out) { return out.identity(); },
   encuadre(m, pos, target) { target.set(0, 0, 0); pos.set(0, 95, 0.001); return CONFIG.ss.fov; },
@@ -5077,7 +5089,7 @@ const grupoLocal = {
     }
   },
   enter() {
-    this.group.visible = true; controles.enablePan = false;
+    this.group.visible = true; permitirDesplazamiento(true);
     // La Vía Láctea con los brazos donde estaban respecto al Sol en la galaxia (llegada, sección 12): el patrón quedó
     // girado 0.75 de lo que avanzó el Sol, así que, con el Sol fijo, la galaxia se ve girada lo que queda.
     const G = CONFIG.galaxia, dq = 2 * Math.PI / G.periodoVuelta * estado.tSim;
@@ -5400,12 +5412,14 @@ function volarDentroDelPaso() {
 function viajarA(cuerpo) {
   if (escenaActiva !== sistema || sistema.cerca()) return;
   sistema.visita = cuerpo;
+  permitirDesplazamiento(false);
   volarDentroDelPaso();
   hud.refrescarControlSistema();
 }
 function verTodoElSistema() {
   if (escenaActiva !== sistema) return;
   sistema.visita = null;
+  permitirDesplazamiento(!sistema.cerca());
   volarDentroDelPaso();
   hud.refrescarControlSistema();
 }
@@ -5495,7 +5509,7 @@ function restablecerCamara() {
   if (!escenaActiva) return;
   if (escenaActiva === lunaEscena) { lunaEscena.fijarModo('horizonte', true); return; }
   cancelarTransicion();
-  if (escenaActiva === sistema) sistema.visita = null;
+  if (escenaActiva === sistema) { sistema.visita = null; permitirDesplazamiento(!sistema.cerca()); }
   encuadrarVista(estado.paso);
   hud.refrescarControlSistema();
 }
@@ -6501,14 +6515,17 @@ lienzo.addEventListener('wheel', () => { galaxia.tw.activa = false; }, { passive
 
 // --- Mirar en la Luna (fase 1: arrastrar para mirar, rueda o pellizco para el zoom) ---
 {
-  const punteros = new Map();
+  const punteros = new Map(), medio = { x: 0, y: 0 };
   let distPellizco = 0;
   lienzo.addEventListener('pointerdown', (e) => {
     cancelarTransicion();
     if (escenaActiva !== lunaEscena) return;
     lienzo.setPointerCapture(e.pointerId);
     punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (punteros.size === 2) { const [a, b] = [...punteros.values()]; distPellizco = Math.hypot(a.x - b.x, a.y - b.y); }
+    if (punteros.size === 2) {
+      const [a, b] = [...punteros.values()];
+      distPellizco = Math.hypot(a.x - b.x, a.y - b.y); medio.x = (a.x + b.x) / 2; medio.y = (a.y + b.y) / 2;
+    }
   });
   lienzo.addEventListener('pointermove', (e) => {
     if (escenaActiva !== lunaEscena || !punteros.has(e.pointerId)) return;
@@ -6516,10 +6533,12 @@ lienzo.addEventListener('wheel', () => { galaxia.tw.activa = false; }, { passive
     if (punteros.size === 1) lunaEscena.mirar(e.clientX - p.x, e.clientY - p.y);
     p.x = e.clientX; p.y = e.clientY;
     if (punteros.size === 2) {
+      // Dos dedos: moverlos juntos arrastra la vista; separarlos o juntarlos acerca o aleja hacia el punto entre ellos
       const [a, b] = [...punteros.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (distPellizco > 0 && d > 0) lunaEscena.zoom(distPellizco / d);
-      distPellizco = d;
+      const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, r = lienzo.getBoundingClientRect();
+      if (distPellizco > 0 && (mx !== medio.x || my !== medio.y)) lunaEscena.mirar(mx - medio.x, my - medio.y);
+      if (distPellizco > 0 && d > 0) lunaEscena.zoom(distPellizco / d, mx - r.left, my - r.top);
+      distPellizco = d; medio.x = mx; medio.y = my;
     }
   });
   const soltar = (e) => { punteros.delete(e.pointerId); distPellizco = 0; };
@@ -6530,7 +6549,8 @@ lienzo.addEventListener('wheel', () => { galaxia.tw.activa = false; }, { passive
     cancelarTransicion();
     if (escenaActiva !== lunaEscena) return;
     e.preventDefault();
-    lunaEscena.zoom(Math.exp(0.0012 * e.deltaY));
+    const r = lienzo.getBoundingClientRect();
+    lunaEscena.zoom(Math.exp(0.0012 * e.deltaY), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 }
 
