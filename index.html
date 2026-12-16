@@ -378,6 +378,16 @@
     .forge-wall .piece { flex: 1 1 240px; max-width: min(400px, calc((100vh - 420px) * 4 / 3)); }
     /* El muro del recibidor: tres cuadros por fila, para que las cédulas respiren */
     .wall:not(.forge-wall) .piece, .wall:not(.forge-wall) .piece.wide { flex: 1 1 28%; max-width: min(340px, calc((50vh - 150px) * 4 / 3)); }
+    /* Comparte: libros para colorear (la portada va a color, sin el filtro de las láminas) */
+    .share-intro { margin: 0 0 26px; max-width: 52ch; }
+    .folletos { list-style: none; margin: 0; padding: 36px 28px 30px; display: flex; flex-wrap: wrap; gap: 40px 36px; background: var(--bg-soft); border-bottom: 4px solid var(--text); }
+    .folleto { flex: 1 1 260px; max-width: 340px; min-width: 0; }
+    .portada { aspect-ratio: 3 / 4; border: 9px solid var(--text); box-shadow: inset 0 0 0 6px var(--surface), var(--shadow); padding: 6px; background: var(--surface); }
+    .portada img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .descargas { margin: 10px 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); }
+    .descargas > span { flex: 1 1 100%; }
+    .descargas .btn { flex: 1 1 auto; min-height: 42px; padding: 0 14px; }
+    @media (max-width: 600px) { .folletos { padding: 24px 16px; } .folleto { flex-basis: 100%; max-width: none; } }
     .forge-note { margin: 16px 0 0; font-size: .9rem; font-style: italic; color: var(--text-muted); }
     @media (max-width: 600px) {
       /* En el celular cada cuadro ocupa todo el ancho: las cédulas no se amontonan */
@@ -691,7 +701,7 @@
       </div>
     </section>
 
-    <!-- ===== Comparte (próximamente) ===== -->
+    <!-- ===== Comparte: libros para colorear ===== -->
     <section class="view" id="view-comparte" data-view="comparte" tabindex="-1" hidden>
       <div class="wrap">
         <div class="page-head">
@@ -699,10 +709,33 @@
           <h1 data-i18n="nav.comparte">Comparte</h1>
           <p data-i18n="cards.comparte">Recursos y aprendizajes para llevar.</p>
         </div>
-        <div class="notice">
-          <strong data-i18n="soon.title">Próximamente</strong>
-          <p data-i18n="soon.body">Estamos preparando esta sección. Vuelve pronto.</p>
-        </div>
+        <p class="share-intro" data-i18n="share.intro">Libros para colorear. Descárgalos gratis, imprímelos y dales color en casa.</p>
+        <ul class="folletos">
+          <li class="folleto">
+            <div class="portada"><img src="img/comparte/granjita.jpg" data-i18n-attr="src:share.granjita.img; alt:share.granjita.alt" alt="Portada coloreada de Granjita" width="600" height="800" loading="lazy"></div>
+            <div class="cedula">
+              <b data-i18n="share.granjita.title">Granjita</b>
+              <span data-i18n="share.granjita.body">Los animalitos de la granja: para colorear, trazar y encontrar diferencias.</span>
+              <small><span data-i18n="share.granjita.meta">21 páginas · PDF en blanco y negro</span></small>
+              <p class="descargas"><span data-i18n="share.download">Descarga el PDF:</span>
+                <a class="btn btn-primary" href="comparte/granjita.pdf" download lang="es">Español</a>
+                <a class="btn btn-primary" href="comparte/little-farm.pdf" download lang="en">English</a>
+              </p>
+            </div>
+          </li>
+          <li class="folleto">
+            <div class="portada"><img src="img/comparte/animalitos-en-el-arca.jpg" data-i18n-attr="src:share.arca.img; alt:share.arca.alt" alt="Portada coloreada de Animalitos en el arca" width="600" height="800" loading="lazy"></div>
+            <div class="cedula">
+              <b data-i18n="share.arca.title">Animalitos en el arca</b>
+              <span data-i18n="share.arca.body">El arca de Noé y sus animalitos, página por página.</span>
+              <small><span data-i18n="share.arca.meta">23 páginas · PDF en blanco y negro</span></small>
+              <p class="descargas"><span data-i18n="share.download">Descarga el PDF:</span>
+                <a class="btn btn-primary" href="comparte/animalitos-en-el-arca.pdf" download lang="es">Español</a>
+                <a class="btn btn-primary" href="comparte/cute-ark.pdf" download lang="en">English</a>
+              </p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -1037,6 +1070,12 @@
           "creemos": "Escríbenos o deja tu correo para enterarte de lo nuevo.",
           "separte": "Apoya al taller y conoce a quienes lo sostienen."
         },
+        "share": {
+          "intro": "Libros para colorear. Descárgalos gratis, imprímelos y dales color en casa.",
+          "download": "Descarga el PDF:",
+          "granjita": { "title": "Granjita", "img": "img/comparte/granjita.jpg", "alt": "Portada coloreada de Granjita: un granero rojo con animalitos de la granja", "body": "Los animalitos de la granja: para colorear, trazar y encontrar diferencias.", "meta": "21 páginas · PDF en blanco y negro" },
+          "arca": { "title": "Animalitos en el arca", "img": "img/comparte/animalitos-en-el-arca.jpg", "alt": "Portada coloreada de Animalitos en el arca: el arca de Noé con jirafa, elefante, león e hipopótamo", "body": "El arca de Noé y sus animalitos, página por página.", "meta": "23 páginas · PDF en blanco y negro" }
+        },
         "soon": {
           "tag": "Próximamente",
           "title": "Próximamente",
@@ -1197,6 +1236,12 @@
           "forja": "Projects under construction you can already explore.",
           "creemos": "Write to us or leave your email to hear what's new.",
           "separte": "Support the workshop and meet the people behind it."
+        },
+        "share": {
+          "intro": "Coloring books. Download them for free, print them and color them at home.",
+          "download": "Download the PDF:",
+          "granjita": { "title": "Little Farm", "img": "img/comparte/little-farm.jpg", "alt": "Colored cover of Little Farm: a red barn with farm animals", "body": "The little farm animals: color, trace and spot the differences.", "meta": "21 pages · black-and-white PDF" },
+          "arca": { "title": "Cute Ark", "img": "img/comparte/cute-ark.jpg", "alt": "Colored cover of Cute Ark: Noah's ark with a giraffe, elephant, lion and hippo", "body": "Noah's ark and its little animals, page by page.", "meta": "23 pages · black-and-white PDF" }
         },
         "soon": {
           "tag": "Coming soon",
