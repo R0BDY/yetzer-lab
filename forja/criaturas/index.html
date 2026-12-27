@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criaturas caminantes</title>
+<meta name="description" content="Juguete interactivo con tres criaturas mecánicas de dos, cuatro y seis patas que caminan con eslabones (Chebyshev, Klann y Jansen). La persona cambia medidas en milímetros y ve si la criatura camina, cojea, se atora o se cae. Vista lateral, estilo juguete de lámina. Simulador de mecanismos caminantes tipo strandbeest.">
+<meta name="theme-color" content="#ffcb2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232aa7a1'/%3E%3Cpath d='M5 20a11 11 0 0 1 22 0z' fill='%23f4683a' stroke='%2317313c' stroke-width='2'/%3E%3Cpath d='M9 21l-3 7M16 21v7M23 21l3 7' stroke='%2317313c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cielo:#2aa7a1;--papel:#fff3d1;--tinta:#17313c;--sel:#1f3fe0;--amar:#ffcb2e;--linea:#d9c794;--rojo:#c8200a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--papel);color:var(--tinta);font:16px/1.35 Rubik,system-ui,sans-serif;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--tinta);background:#fffaf0;border-radius:12px;padding:0 12px;font-weight:500;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+header{background:var(--amar);padding:8px 16px 10px;display:grid;gap:8px}
+h1{font:400 22px/1.05 "Lilita One",Rubik,sans-serif;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1 small{font:500 13px Rubik,sans-serif}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#tabs button{padding:4px;line-height:1.15;font-weight:700;font-size:clamp(14px,4vw,15px);white-space:nowrap}
+#tabs small{display:block;font-weight:400;font-size:13px}
+#tabs [aria-pressed=true]{background:var(--tinta);color:#fff}
+#esc{position:relative;background:var(--cielo);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#letrero{position:absolute;left:12px;top:10px;max-width:calc(100% - 24px);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:6px 12px;pointer-events:none}
+#letrero b{display:block;font-size:17px;line-height:1.2}
+#letrero span{font-size:13px}
+#letrero.mal{background:var(--rojo);color:#fff}
+#letrero.medio{background:var(--amar)}
+#mando{padding:10px 16px 12px;display:grid;gap:8px;border-top:3px solid var(--tinta)}
+#chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none}
+#chips button{flex:none;border-width:1.5px;font-size:15px}
+#chips [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.cambio::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d4006f;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 1.5px #fff}
+.med label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.med output{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.med small{font-size:13px;display:block}
+#foco output{font-size:24px;color:var(--sel)}
+.fila{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.fila button{padding:0;font-size:22px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--tinta)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--tinta)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--sel);border:3px solid #fff;box-shadow:0 0 0 2px var(--tinta)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--sel);border:3px solid #fff;box-shadow:0 0 0 2px var(--tinta)}
+#acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#acc button{padding:0 2px;font-size:14px}
+#abre{width:100%}
+#mas{position:fixed;inset:auto 0 0;height:min(50%,460px);background:var(--papel);border-top:3px solid var(--tinta);overflow-y:auto;padding:0 16px 24px;z-index:2}
+#mas[hidden]{display:none}
+#mas h2{font:400 20px "Lilita One",Rubik,sans-serif;margin:18px 0 6px}
+#mas p{margin:4px 0 10px;font-size:14px}
+#mas .tapa{position:sticky;top:0;background:var(--papel);padding:10px 0 4px;z-index:1}
+#mas .tapa button{width:100%}
+.tag{font:500 13px Rubik,sans-serif;background:var(--amar);border-radius:6px;padding:2px 8px;white-space:nowrap}
+#mas .med{border-bottom:1px solid var(--linea);padding-top:8px}
+#mas .med.on output{color:var(--sel)}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:24px;height:24px;accent-color:var(--sel)}
+#todas{display:none}
+@media(min-width:900px),(min-width:600px) and (max-height:500px){
+ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) clamp(280px,34vw,380px)}
+ header{grid-column:1/-1;grid-template-columns:1fr minmax(0,480px);align-items:center;padding-block:10px}
+ h1{font-size:30px;justify-content:flex-start;gap:14px}
+ #mas,#mas[hidden]{display:block;position:static;height:auto;grid-column:2;grid-row:2/4;border-top:0;border-left:3px solid var(--tinta)}
+ .tapa,#chips,#foco,#abre{display:none!important}
+ #todas{display:block}
+}
+@media(max-height:680px) and (max-width:899px){h1{display:none}#mando{gap:4px;padding-block:6px 8px}#foco small{display:none}}
+@media(max-width:374px){#tabs{gap:4px}#tabs button{font-size:13px;padding:4px 2px}#acc{gap:4px}#acc button{font-size:13px;padding:0}}
+@media(min-width:600px) and (max-width:899px) and (max-height:500px){#tabs button{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Criaturas caminantes <small>Yetzer Lab</small></h1>
+ <div id="tabs" role="group" aria-label="Criatura">
+  <button data-c="dos">Dos patas<small>Chebyshev</small></button>
+  <button data-c="cuatro">Cuatro patas<small>Klann</small></button>
+  <button data-c="seis">Seis patas<small>Jansen</small></button>
+ </div>
+</header>
+<main id="esc">
+ <canvas id="lienzo" role="img" aria-label="Criatura mecánica caminando, vista de lado. Toca un eslabón para elegirlo."></canvas>
+ <div id="letrero"><b id="estado" aria-live="polite">Midiendo el paso</b><span id="datos"></span></div>
+</main>
+<section id="mando" aria-label="Controles">
+ <div id="chips" role="group" aria-label="Medida que se ajusta"></div>
+ <div id="foco" class="med">
+  <label for="desliza"><b id="fNombre"></b><output id="fValor"></output></label>
+  <div class="fila"><button id="menos" aria-label="Quitar 0.5">−</button><input type="range" id="desliza" step="0.1"><button id="masb" aria-label="Agregar 0.5">+</button></div>
+  <small id="fOrig"></small>
+ </div>
+ <div id="acc"><button id="pausa">Pausar</button><button id="deshacer">Deshacer</button><button id="originales">Originales</button><button id="levantar">Levantar</button></div>
+ <button id="abre" aria-expanded="false" aria-controls="mas">Más ajustes</button>
+</section>
+<aside id="mas" hidden aria-label="Más ajustes">
+ <div class="tapa"><button id="cierraP">Cerrar ajustes</button></div>
+ <div id="todas"><h2>Medidas <span class="tag">por validar</span></h2><div id="lista"></div></div>
+ <h2>Marcha</h2>
+ <div id="marcha"></div>
+ <label class="check"><input type="checkbox" id="verTrazo" checked> Mostrar el recorrido de las patas</label>
+ <p>Magenta: tramo que apoya. Blanco: tramo en el aire. Punteado: recorrido con las medidas originales.</p>
+ <h2>Supuestos <span class="tag">por validar</span></h2>
+ <div id="supuestos"></div>
+ <p><button id="supOrig">Regresar supuestos</button></p>
+ <p>Qué es aproximado: los eslabones son geometría exacta, pero la física es de lado y simplificada. Las patas no pesan, las juntas no tienen juego y el motor siempre tiene fuerza. La criatura no puede caerse hacia los costados. El tamaño, de unos 20 cm, y las medidas en mm también están por validar. Es un juguete, no un cálculo para fabricar.</p>
+</aside>
+<script>
+{
+// ===== MODELO (mm, grados y segundos; y hacia arriba; origen = eje de la manivela) =====
+const TAU=Math.PI*2, RAD=Math.PI/180;
+// Intersección de dos círculos. lado=+1: el punto queda a la izquierda de la línea p→q; -1: a la derecha.
+function cierra(p,rp,q,rq,lado){
+  const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy)||1e-9;
+  const falta=d>rp+rq?d-rp-rq:d<Math.abs(rp-rq)?Math.abs(rp-rq)-d:0;
+  const u=[dx/d,dy/d];
+  if(falta>0)return{falta,pA:[p[0]+u[0]*rp,p[1]+u[1]*rp],pB:[q[0]-u[0]*rq,q[1]-u[1]*rq]};
+  const a=(d*d+rp*rp-rq*rq)/(2*d),h=Math.sqrt(Math.max(0,rp*rp-a*a));
+  return{p:[p[0]+u[0]*a-lado*u[1]*h,p[1]+u[1]*a+lado*u[0]*h]};
+}
+// Extiende la barra p→q desde q, largo l, doblada g grados (positivo = antihorario)
+function dobla(p,q,l,g){const t=Math.atan2(q[1]-p[1],q[0]-p[0])+g*RAD;return[q[0]+l*Math.cos(t),q[1]+l*Math.sin(t)]}
+const CRIATURAS={
+ dos:{
+  medidas:[
+   ['manivela','Manivela',20,8,34,'mm'],['base','Distancia entre ejes',40,25,60,'mm'],
+   ['balancin','Balancín',50,35,70,'mm'],['biela','Biela, tramo bajo',50,35,70,'mm'],
+   ['punta','Biela, tramo alto',50,30,75,'mm'],['pata','Largo de la pata',130,115,160,'mm'],['pie','Largo del pie',130,40,160,'mm']],
+  giro:1,patas:[{fase:0,cerca:1},{fase:Math.PI}],sep:60,caja:[-70,80,-10,34],cm:[0,12],
+  // Lambda de Chebyshev: D dibuja una recta casi perfecta media vuelta y un arco hacia arriba la otra media.
+  // Dos lambdas iguales, separadas "sep", cargan la pata; por eso la pata solo se traslada y el pie va horizontal.
+  resuelve(m,f){
+   const x=-this.sep/2,B=[x,0],O=[x+m.base,0],C=[O[0]+m.manivela*Math.cos(f),m.manivela*Math.sin(f)];
+   const r=cierra(C,m.biela,B,m.balancin,-1);if(r.falta)return{r,O,B,C,eslabon:'balancin',junta:'D'};
+   const D=r.p,P=dobla(C,D,m.punta,0);return{O,B,C,D,P,F:[P[0],P[1]-m.pata]};
+  }},
+ cuatro:{
+  medidas:[
+   ['manivela','Manivela',16.1,6,26,'mm'],['corta','Biela, tramo corto',35.4,25,46,'mm'],
+   ['larga','Biela, tramo largo',31.3,20,44,'mm'],['doblez','Doblez de la biela',-12.8,-40,20,'°'],
+   ['balBajo','Balancín bajo',19.2,14,32,'mm'],['balAlto','Balancín alto',31.1,20,44,'mm'],
+   ['muslo','Pata, tramo alto',53.8,40,68,'mm'],['espinilla','Pata, tramo bajo',53.8,36,72,'mm'],
+   ['rodilla','Doblez de la rodilla',30,0,60,'°']],
+  giro:1,patas:[{fase:0,cerca:1},{fase:Math.PI},{fase:0,cerca:1,espejo:1},{fase:Math.PI,espejo:1}],
+  caja:[-46,46,-14,44],cm:[0,12],A:[-14,37],B:[-35.4,-10.6],
+  resuelve(m,f){
+   const O=[0,0],{A,B}=this,C=[m.manivela*Math.cos(f),m.manivela*Math.sin(f)];
+   let r=cierra(C,m.corta,B,m.balBajo,-1);if(r.falta)return{r,O,A,B,C,eslabon:'balBajo',junta:'E'};
+   const E=r.p,K=dobla(C,E,m.larga,m.doblez);
+   r=cierra(K,m.muslo,A,m.balAlto,1);if(r.falta)return{r,O,A,B,C,E,K,eslabon:'balAlto',junta:'H'};
+   const H=r.p;return{O,A,B,C,E,K,H,F:dobla(H,K,m.espinilla,m.rodilla)};
+  }},
+ seis:{
+  medidas:[
+   ['m','Manivela',15,6,24,'mm'],['j','Biela alta',50,42,60,'mm'],['k','Biela baja',61.9,52,72,'mm'],
+   ['b','Triángulo alto, lado b',41.5,34,50,'mm'],['d','Triángulo alto, lado d',40.1,32,50,'mm'],['e','Triángulo alto, lado e',55.8,46,66,'mm'],
+   ['c','Balancín bajo',39.3,32,48,'mm'],['f','Tirante',39.4,32,48,'mm'],
+   ['g','Pata, lado g',36.7,28,46,'mm'],['h','Pata, lado h',65.7,54,78,'mm'],['i','Pata, lado i',49,40,62,'mm']],
+  giro:-1,patas:[0,1,2].flatMap(n=>[{fase:n*TAU/3,cerca:n==0},{fase:n*TAU/3,cerca:n==0,espejo:1}]),
+  caja:[-44,44,-14,26],cm:[0,6],B:[-38,-7.8],
+  resuelve(m,f){
+   const O=[0,0],B=this.B,C=[m.m*Math.cos(f),m.m*Math.sin(f)];
+   let r=cierra(C,m.j,B,m.b,-1);if(r.falta)return{r,O,B,C,eslabon:'b',junta:'T'};const T=r.p;
+   r=cierra(C,m.k,B,m.c,1);if(r.falta)return{r,O,B,C,T,eslabon:'c',junta:'D'};const D=r.p;
+   r=cierra(T,m.e,B,m.d,-1);if(r.falta)return{r,O,B,C,T,D,eslabon:'d',junta:'L'};const L=r.p;
+   r=cierra(L,m.f,D,m.g,-1);if(r.falta)return{r,O,B,C,T,D,L,eslabon:'g',junta:'K'};const K=r.p;
+   r=cierra(K,m.h,D,m.i,-1);if(r.falta)return{r,O,B,C,T,D,L,K,eslabon:'i',junta:'F'};
+   return{O,B,C,T,D,L,K,F:r.p};
+  }}
+};
+
+const original=n=>Object.fromEntries(CRIATURAS[n].medidas.map(a=>[a[0],a[2]]));
+// Pose de una pata en el marco del cuerpo. La pata espejo comparte el mismo perno de manivela.
+function pose(c,pata,m,giro){
+  const f=giro+pata.fase,s=pata.espejo?-1:1,j=c.resuelve(m,pata.espejo?Math.PI-f:f);
+  if(pata.espejo){for(const k in j)if(Array.isArray(j[k]))j[k]=[-j[k][0],j[k][1]];
+    if(j.r)j.r={falta:j.r.falta,pA:[-j.r.pA[0],j.r.pA[1]],pB:[-j.r.pB[0],j.r.pB[1]]}}
+  return j;
+}
+const SUELA=5; // grosor de suela o goma bajo la última junta, mm
+function apoyos(c,m,j){ // puntos de contacto de una pata, marco del cuerpo
+  if(c.sep){const x=j.F[0]+c.sep/2,y=j.F[1]-SUELA;return[[x-m.pie/2,y],[x+m.pie/2,y]]}
+  return[[j.F[0],j.F[1]-SUELA]];
+}
+const AJUSTES0={friccion:0.8,cmX:0,cmY:12,rigidez:0.4,caida:45,agarre:84,vaiven:6};
+// Cuerpo rígido en el plano (x,y,inclinación) sobre patas sin masa. El piso es resorte + amortiguador + fricción de Coulomb.
+class Sim{
+  constructor(nombre,m,aj){this.n=nombre;this.c=CRIATURAS[nombre];this.meta={...m};this.m={...m};this.aj=aj;this.giro=0;this.reinicia()}
+  reinicia(){
+    this.x=this.x||0;this.vx=this.vy=this.w=0;this.t=0;this.espera=.6;this.a=0;this.caido=false;this.atorada=null;this.prev=null;this.vueltas=[];this.nv=null;this.quieta=0;
+    Object.assign(this.m,this.meta);this.poses=this.calcula(this.giro);
+    for(let i=1;!this.poses&&i<72;i++)if(this.poses=this.calcula(this.giro+i*TAU/72))this.giro+=i*TAU/72; // arranca donde sí cierra
+    let y=-this.c.caja[2];
+    if(this.poses)for(const p of this.puntos(this.poses).slice(0,-4))y=Math.max(y,-p[1]);
+    this.y=y+.3;this.carga=[];
+  }
+  remide(){this.vueltas=[];this.nv=null;this.espera=this.t+.3}
+  calcula(g){const ps=this.c.patas.map(p=>pose(this.c,p,this.m,g));const i=ps.findIndex(p=>p.r);this.falla=i<0?null:{i,j:ps[i]};this.ultimas=ps;return i<0?ps:null}
+  puntos(ps){const c=this.c,[x0,x1,y0,y1]=c.caja,o=[];for(const j of ps)o.push(...apoyos(c,this.m,j));o.push([x0,y0],[x1,y0],[x0,y1],[x1,y1]);return o}
+  paso(dt,rpm){
+    const c=this.c,aj=this.aj;
+    let cambia=false;const s=Math.min(1,dt/.08);
+    for(const k in this.meta){const d=this.meta[k]-this.m[k];if(d){cambia=true;this.m[k]=Math.abs(d)<.01?this.meta[k]:this.m[k]+d*s}}
+    const dg=this.caido?0:c.giro*rpm/60*TAU*dt;
+    if(!this.atorada||cambia){
+      const ps=this.calcula(this.giro+dg);
+      if(ps){this.poses=ps;this.giro+=dg;this.atorada=null}
+      else if(this.falla)this.atorada={...this.falla,grados:((this.giro%TAU+TAU)%TAU)/RAD};
+    }
+    if(this.poses){
+    const q=this.puntos(this.poses),I=1500,wn=Math.sqrt(9810/aj.rigidez),kn=wn*wn,cn=1.2*wn,ct=220; // por unidad de masa; I = radio de giro² en mm²
+    let fx=0,fy=-9810,tq=0;const ca=Math.cos(this.a),sa=Math.sin(this.a);this.carga.length=q.length;
+    const nPie=q.length-4;
+    for(let i=0;i<q.length;i++){
+      const px=q[i][0]-aj.cmX,py=q[i][1]-aj.cmY,rx=ca*px-sa*py,ry=sa*px+ca*py,h=this.y+ry;this.carga[i]=0;
+      if(h>=0)continue;
+      let ux=0,uy=0;const p0=this.prev&&this.prev[i];
+      if(p0){const lim=v=>Math.max(-1500,Math.min(1500,v));const ax=lim((q[i][0]-p0[0])/dt),ay=lim((q[i][1]-p0[1])/dt);ux=ca*ax-sa*ay;uy=sa*ax+ca*ay}
+      const vx=this.vx-this.w*ry+ux,vy=this.vy+this.w*rx+uy,N=Math.max(0,-kn*h-cn*vy);
+      const T=Math.max(-aj.friccion*N,Math.min(aj.friccion*N,-ct*vx));
+      fx+=T;fy+=N;tq+=rx*N-ry*T;this.carga[i]=N/9810;
+      if(i<nPie)this.desliza=(this.desliza||0)+Math.abs(vx)*dt*Math.min(1,N/9810);else if(N>0)this.panza=(this.panza||0)+dt;
+    }
+    this.prev=q;
+    this.vx+=fx*dt;this.vy+=fy*dt;this.w+=tq/I*dt;this.x+=this.vx*dt;this.y+=this.vy*dt;this.a+=this.w*dt;
+    }
+    this.t+=dt;
+    if(Math.abs(this.a)>aj.caida*RAD)this.caido=true;
+    // medición por vuelta de manivela
+    if(this.t<this.espera){this.desliza=this.panza=0;return}
+    const v=this.nv||(this.nv={g:this.giro,t:this.t,x:this.x,y0:1e9,y1:-1e9,a0:9,a1:-9});
+    v.y0=Math.min(v.y0,this.y);v.y1=Math.max(v.y1,this.y);v.a0=Math.min(v.a0,this.a);v.a1=Math.max(v.a1,this.a);
+    if(Math.abs(this.giro-v.g)>=TAU){
+      this.vueltas.push({avance:this.x-v.x,vaiven:v.y1-v.y0,incl:(v.a1-v.a0)/RAD,agarre:100*Math.abs(this.x-v.x)/(Math.abs(this.x-v.x)+(this.desliza||0)+1e-9),panza:(this.panza||0)/(this.t-v.t)});
+      if(this.vueltas.length>4)this.vueltas.shift();this.nv=null;this.desliza=this.panza=0;
+    }
+  }
+}
+// Recorrido del pie relativo al cuerpo en una vuelta. "apoya" = dentro de tol mm del punto más bajo.
+function trazo(c,pata,m,tol=4,N=120){
+  const pts=[];for(let i=0;i<N;i++){const j=pose(c,pata,m,i*TAU/N);pts.push(j.r?null:[j.F[0],j.F[1]-SUELA])}
+  const ok=pts.filter(Boolean);if(!ok.length)return{pts,min:0,alto:0,paso:0,cierra:0};
+  const min=Math.min(...ok.map(p=>p[1])),alto=Math.max(...ok.map(p=>p[1]))-min,b=ok.filter(p=>p[1]<min+tol).map(p=>p[0]);
+  return{pts,min,alto,plano:Math.max(...b)-Math.min(...b),cierra:ok.length/N};
+}
+// Cuánto le falta (o le sobra) al mecanismo, en mm, en el peor punto de la vuelta.
+function peorHueco(c,m){let g=0;for(let i=0;i<180;i++){const j=pose(c,c.patas[0],m,i*TAU/180);if(j.r)g=Math.max(g,j.r.falta)}return g}
+function diagnostico(s){
+  const v=s.vueltas,u=v[v.length-1],aj=s.aj;
+  if(s.caido)return{e:'cae'};
+  if(s.atorada)return{e:'atora'};
+  if(!u)return{e:'mide'};
+  if(u.panza>.15)return{e:'panza',u};
+  if(Math.abs(u.avance)<12)return{e:'patina',u};
+  if(u.avance<0)return{e:'reversa',u};
+  if(u.vaiven>aj.vaiven||u.incl>6||u.agarre<aj.agarre)
+    return{e:'cojea',u,por:u.vaiven>aj.vaiven?'vaiven':u.incl>6?'incl':'agarre'};
+  return{e:'camina',u};
+}
+
+// ===== DIBUJO E INTERFAZ =====
+const $=i=>document.getElementById(i),fmt=(v,u)=>v.toFixed(1)+(u=='°'?'°':' '+u);
+// Barras de cada criatura: [junta, junta, medida]
+const BARRAS={
+ dos:[['O','B','base'],['B','D','balancin'],['C','D','biela'],['D','P','punta'],['O','C','manivela']],
+ cuatro:[['A','H','balAlto'],['B','E','balBajo'],['H','K','muslo'],['K','F','espinilla'],['C','E','corta'],['E','K','larga'],['O','C','manivela']],
+ seis:[['B','T','b'],['B','L','d'],['T','L','e'],['B','D','c'],['L','K','f'],['K','D','g'],['K','F','h'],['D','F','i'],['C','T','j'],['C','D','k'],['O','C','m']]};
+const GIROS={cuatro:{E:'doblez',K:'rodilla'}},PLACAS={seis:[['B','T','L'],['D','K','F']]},ALTO={dos:212,cuatro:176,seis:178};
+const SUP=[['friccion','Fricción con el piso',.05,1.2,.05,''],['cmX','Centro de masa, hacia adelante',-60,60,1,'mm'],['cmY','Centro de masa, arriba de la manivela',-20,80,1,'mm'],['rigidez','Hundimiento del piso',.2,3,.1,'mm'],['caida','Se considera caída desde',20,80,1,'°'],['vaiven','Cojea si el vaivén pasa de',2,20,.5,'mm'],['agarre','Cojea si el agarre baja de',40,95,1,'%']];
+const LLAVE='yetzer-criaturas-v1';
+let g={};try{g=JSON.parse(localStorage.getItem(LLAVE))||{}}catch(e){}
+const valido=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;
+const est={cur:CRIATURAS[g.cur]?g.cur:'dos',rpm:valido(g.rpm,5,90,30),trazo:g.trazo!==false,med:{},aj:{}};
+for(const n in CRIATURAS)est.med[n]=Object.fromEntries(CRIATURAS[n].medidas.map(([k,,o,a,b])=>[k,valido(g.med?.[n]?.[k],a,b,o)]));
+for(const [k,,a,b] of SUP)est.aj[k]=valido(g.aj?.[k],a,b,AJUSTES0[k]);
+let tg;const guarda=()=>{clearTimeout(tg);tg=setTimeout(guardaYa,150)};
+function guardaYa(){try{localStorage.setItem(LLAVE,JSON.stringify(est))}catch(e){}}
+addEventListener('pagehide',guardaYa);
+const elegida={dos:'base',cuatro:'rodilla',seis:'m'},pila={dos:[],cuatro:[],seis:[]};
+let sim,trazos=[],trazosO=[],hueco=0,pausado=matchMedia('(prefers-reduced-motion:reduce)').matches,camX=0,gesto=false;
+const med=()=>est.med[est.cur],def=k=>CRIATURAS[est.cur].medidas.find(a=>a[0]==k);
+const espejos=c=>c.patas.some(p=>p.espejo)?[{},{espejo:1}]:[{}];
+function recalcula(){const c=CRIATURAS[est.cur];trazos=espejos(c).map(p=>trazo(c,{fase:0,...p},med()));hueco=peorHueco(c,med())}
+
+function cambia(n){
+  est.cur=n;sim=new Sim(n,med(),est.aj);camX=0;const c=CRIATURAS[n],o=original(n);
+  trazosO=espejos(c).map(p=>trazo(c,{fase:0,...p},o));recalcula();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==n));
+  $('chips').innerHTML=c.medidas.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+  $('lista').innerHTML=c.medidas.map(([k,t,,a,b])=>`<div class="med" data-k="${k}"><label for="m-${k}"><span>${t}</span><output></output></label><input type="range" id="m-${k}" min="${a}" max="${b}" step="0.1"></div>`).join('');
+  $('chips').scrollLeft=0;elige(elegida[n]);guarda();
+}
+function elige(k,centra){elegida[est.cur]=k;pinta();if(centra)document.querySelector('#chips [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+function pinta(){
+  const k=elegida[est.cur],[,t,o,a,b,u]=def(k),m=med(),r=$('desliza');
+  $('fNombre').textContent=t;$('fValor').textContent=fmt(m[k],u);r.min=a;r.max=b;r.value=m[k];
+  $('fOrig').textContent=`Original ${fmt(o,u)}, por validar`;
+  for(const [k2,,o2,,,u2] of CRIATURAS[est.cur].medidas){
+    const cb=Math.abs(m[k2]-o2)>.04,ch=document.querySelector(`#chips [data-k="${k2}"]`),li=document.querySelector(`#lista [data-k="${k2}"]`);
+    ch.classList.toggle('cambio',cb);ch.setAttribute('aria-pressed',k2==k);
+    li.classList.toggle('on',k2==k);li.querySelector('span').classList.toggle('cambio',cb);li.querySelector('output').textContent=fmt(m[k2],u2);li.querySelector('input').value=m[k2];
+  }
+  $('deshacer').disabled=!pila[est.cur].length;
+  $('pausa').textContent=pausado?'Seguir':'Pausar';
+}
+function recuerda(){const p=pila[est.cur];p.push({...med()});if(p.length>60)p.shift()}
+function aplica(){
+  Object.assign(sim.meta,med());
+  if(sim.caido)sim.reinicia();else sim.remide();
+  if(pausado)posa();
+  recalcula();pinta();guarda();
+}
+// En pausa no hay física: solo se acomoda la geometría y se apoya en el piso.
+function posa(){Object.assign(sim.m,sim.meta);const p=sim.calcula(sim.giro);
+  if(p){sim.poses=p;sim.atorada=null;sim.prev=null;if(Math.abs(sim.a)<.2)sim.y=Math.max(...sim.puntos(p).map(q=>-(Math.sin(sim.a)*(q[0]-sim.aj.cmX)+Math.cos(sim.a)*(q[1]-sim.aj.cmY))))}
+  else sim.atorada={...sim.falla,grados:0}}
+function pon(k,v){const [,,,a,b]=def(k);med()[k]=Math.round(Math.max(a,Math.min(b,v))*10)/10;aplica()}
+const inicia=()=>{if(!gesto){recuerda();gesto=true}};
+$('desliza').addEventListener('input',e=>{inicia();pon(elegida[est.cur],+e.target.value)});
+$('desliza').addEventListener('change',()=>gesto=false);
+$('lista').addEventListener('input',e=>{inicia();const k=e.target.parentNode.dataset.k;elegida[est.cur]=k;pon(k,+e.target.value)});
+$('lista').addEventListener('change',()=>gesto=false);
+$('lista').addEventListener('click',e=>{const d=e.target.closest('[data-k]');if(d)elige(d.dataset.k)});
+for(const [i,s] of [['menos',-.5],['masb',.5]])$(i).addEventListener('click',()=>{const k=elegida[est.cur];recuerda();pon(k,med()[k]+s)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elige(b.dataset.k,true)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cambia(b.dataset.c)});
+const pausar=()=>{pausado=!pausado;sim.remide();pinta()};
+$('pausa').addEventListener('click',pausar);
+$('deshacer').addEventListener('click',()=>{const p=pila[est.cur].pop();if(p){Object.assign(med(),p);aplica()}});
+$('originales').addEventListener('click',()=>{recuerda();Object.assign(med(),original(est.cur));aplica()});
+$('levantar').addEventListener('click',()=>{sim.reinicia();pinta()});
+const abre=v=>{$('mas').hidden=!v;$('abre').setAttribute('aria-expanded',v);(v?$('cierraP'):$('abre')).focus()};
+$('abre').addEventListener('click',()=>abre(true));$('cierraP').addEventListener('click',()=>abre(false));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('mas').hidden&&innerWidth<900)abre(false);
+  if(e.key==' '&&!e.target.closest('button,[type=checkbox]')){e.preventDefault();pausar()}});
+const fila=(id,t,a,b,s)=>`<div class="med"><label for="${id}"><span>${t}</span><output id="${id}-v"></output></label><input type="range" id="${id}" min="${a}" max="${b}" step="${s}"></div>`;
+$('marcha').innerHTML=fila('rpm','Velocidad de la manivela',5,90,1);
+$('supuestos').innerHTML=SUP.map(([k,t,a,b,s])=>fila('s-'+k,t,a,b,s)).join('');
+function pintaSup(){$('rpm').value=est.rpm;$('rpm-v').textContent=est.rpm+' vueltas/min';$('verTrazo').checked=est.trazo;
+  for(const [k,,,,s,u] of SUP){$('s-'+k).value=est.aj[k];$('s-'+k+'-v').textContent=est.aj[k].toFixed(s<.1?2:s<1?1:0)+(u=='°'?'°':u?' '+u:' (sin unidad)')}}
+$('rpm').addEventListener('input',e=>{est.rpm=+e.target.value;sim.remide();pintaSup();guarda()});
+$('verTrazo').addEventListener('change',e=>{est.trazo=e.target.checked;guarda()});
+// Mover el centro de masa cambia el punto de referencia del cuerpo; la criatura se queda donde está.
+function ponSup(k,v){const a=sim.aj,c=Math.cos(sim.a),s=Math.sin(sim.a),dx=k=='cmX'?v-a.cmX:0,dy=k=='cmY'?v-a.cmY:0;a[k]=v;sim.x+=c*dx-s*dy;sim.y+=s*dx+c*dy}
+$('supuestos').addEventListener('input',e=>{ponSup(e.target.id.slice(2),+e.target.value);if(sim.caido)sim.reinicia();else sim.remide();pintaSup();guarda()});
+$('supOrig').addEventListener('click',()=>{for(const k in AJUSTES0)ponSup(k,AJUSTES0[k]);if(sim.caido)sim.reinicia();else sim.remide();pintaSup();guarda()});
+
+// ---- escenario ----
+const cv=$('lienzo'),x=cv.getContext('2d');let W=0,H=0,esc=1,piso=0,dpr=1;
+function mide(){dpr=Math.min(3,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}
+const roTam=new ResizeObserver(mide);roTam.observe(cv);mide();
+const INK='#17313c',AM='#ffcb2e',SOM='#e39a12',CREMA='#fff3d1',SEL='#1f3fe0',MAG='#d4006f',ROJO='#c8200a';
+const pantalla=(px,py)=>{const c=Math.cos(sim.a),s=Math.sin(sim.a),a=px-sim.aj.cmX,b=py-sim.aj.cmY;return[W*.465+(sim.x+c*a-s*b-camX)*esc,piso-(sim.y+s*a+c*b)*esc]};
+const linea=(ps,cierra)=>{x.beginPath();let nuevo=true;for(const p of ps){if(!p){nuevo=true;continue}nuevo?x.moveTo(p[0],p[1]):x.lineTo(p[0],p[1]);nuevo=false}if(cierra)x.closePath()};
+const traza=(c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.stroke()};
+function barra(p,q,col,w,borde=INK){linea([p,q]);traza(borde,w+2.4);linea([p,q]);traza(col,w)}
+const circ=(p,r,c,b)=>{x.beginPath();x.arc(p[0],p[1],r,0,TAU);x.fillStyle=c;x.fill();if(b)traza(b,1.4)};
+function fondo(){
+  x.fillStyle='#2aa7a1';x.fillRect(0,0,W,H);
+  const loma=(f,h,p,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,piso);for(let i=0;i<=W+8;i+=8){const u=(i/esc+camX*f)/p;x.lineTo(i,piso-h*esc*(.62+.25*Math.sin(u)+.13*Math.sin(u*2.3+1)))}x.lineTo(W+8,piso);x.fill()};
+  loma(.12,120,92,'#3bb3ab');loma(.3,58,58,'#219891');
+  x.fillStyle='#17313c';x.fillRect(0,piso,W,H-piso);x.fillStyle='#24505e';x.fillRect(0,piso,W,3);
+  // regla: marca cada 10 mm, número cada 5 cm
+  x.fillStyle='#fff3d1';x.font='500 13px Rubik,sans-serif';x.textAlign='center';x.textBaseline='top';
+  const a=Math.floor((camX-W*.465/esc)/10),b=Math.ceil((camX+W*.535/esc)/10);
+  for(let i=a;i<=b;i++){const px=W*.465+(i*10-camX)*esc,g5=i%5==0;x.fillRect(px-.75,piso+3,1.5,g5?11:5);if(g5)x.fillText(i+(i%10==0?' cm':''),px,piso+17)}
+}
+function trazoDib(){
+  const off=sim.c.sep?sim.c.sep/2:0;
+  trazosO.forEach(t=>{x.setLineDash([2,5]);linea(t.pts.map(p=>p&&pantalla(p[0]+off,p[1])),true);traza('rgba(23,49,60,.6)',1.6);x.setLineDash([])});
+  trazos.forEach(t=>{const N=t.pts.length,q=t.pts.map(p=>p&&pantalla(p[0]+off,p[1])),bajo=t.pts.map(p=>p&&p[1]<t.min+4);
+    const seg=v=>{const o=[];for(let i=0;i<N;i++){const k=(i+1)%N;if(q[i]&&q[k]&&((bajo[i]&&bajo[k])==v))o.push(q[i],q[k],null)}linea(o)};
+    seg(false);traza(INK,4.6);seg(false);traza('#fff',2.4);seg(true);traza(INK,8);seg(true);traza(MAG,5.6)});
+}
+const poli=(ps,c,b=INK,w=2)=>{linea(ps.map(p=>pantalla(...p)),true);x.fillStyle=c;x.fill();if(b)traza(b,w)};
+const elip=(cx,cy,rx,ry,r=0,n=28)=>Array.from({length:n},(_,i)=>{const t=i*TAU/n,a=rx*Math.cos(t),b=ry*Math.sin(t);return[cx+a*Math.cos(r)-b*Math.sin(r),cy+a*Math.sin(r)+b*Math.cos(r)]});
+const placa=(a,b,c,d,r)=>[[a+r,c],[b-r,c],[b-r*.3,c+r*.3],[b,c+r],[b,d-r],[b-r*.3,d-r*.3],[b-r,d],[a+r,d],[a+r*.3,d-r*.3],[a,d-r],[a,c+r],[a+r*.3,c+r*.3]];
+const ojo=(a,b,r)=>{poli(elip(a,b,r,r),'#fff');poli(elip(a+r*.3,b,r*.45,r*.45),INK,null)};
+function cuerpo(){
+  const n=est.cur,[a,b,c,d]=sim.c.caja;
+  if(n=='dos'){ // ave
+    for(const [t,l] of [[2.75,46],[2.95,52],[3.15,46]])poli(elip(-64+Math.cos(t)*l/2,16+Math.sin(t)*l/2,l/2,7,t),SOM);
+    poli([[62,8],[80,8],[104,74],[92,80],[66,32]],AM);
+    poli([[112,92],[140,82],[112,78]],'#f4683a');poli(elip(103,85,17,15),AM);
+    for(const t of [1.5,1.9,2.3])barra(pantalla(98+Math.cos(t)*14,86+Math.sin(t)*13),pantalla(98+Math.cos(t)*27,86+Math.sin(t)*25),'#f4683a',3.4);
+    ojo(107,89,4.6);
+  }else if(n=='cuatro'){ // cuadrúpedo
+    barra(pantalla(-42,38),pantalla(-66,66),SOM,6);circ(pantalla(-66,66),5,AM,INK);
+    poli([[24,38],[46,24],[84,84],[62,92]],AM);
+    poli(elip(66,104,5.5,16,.35),SOM);poli([[60,98],[72,107],[92,103],[114,88],[112,76],[86,76],[66,80]],AM);
+    poli(elip(77,108,5.5,16,-.25),AM);poli(elip(111,83,5,6),INK,null);ojo(86,95,4.6);
+  }else{ // insecto
+    barra(pantalla(92,56),pantalla(104,82),SOM,3);barra(pantalla(100,54),pantalla(120,74),SOM,3);circ(pantalla(104,82),4,'#f4683a',INK);circ(pantalla(120,74),4,'#f4683a',INK);
+    poli([[36,8],[44,-4],[90,34],[80,48]],SOM);
+    const dm=[];for(let i=0;i<=20;i++){const t=i*Math.PI/20;dm.push([62*Math.cos(t),14+58*Math.sin(t)])}poli(dm,'#f4683a');
+    linea([pantalla(0,14),pantalla(0,72)]);traza(INK,2);
+    for(const [u,v,r] of [[-30,42,7],[-14,58,5],[28,44,7],[14,60,5]])poli(elip(u,v,r,r),INK,null);
+    poli(elip(93,44,17,15),AM);ojo(98,49,4.8);
+  }
+  poli(placa(a,b,c,d,10),AM,INK,2.2);
+  poli([[a+6,c+3],[b-6,c+3],[b-4,c+9],[a+4,c+9]],SOM,null);poli([[a+9,d-5],[b-9,d-5],[b-9,d-3],[a+9,d-3]],'#ffe68a',null);
+  for(const [u,v] of [[a+7,d-10],[b-7,d-10],[a+7,c+14],[b-7,c+14]])circ(pantalla(u,v),1.8*esc,SOM,INK);
+}
+let zonas=[];
+function pata(i,capa){
+  const n=est.cur,c=sim.c,p=c.patas[i],j=sim.ultimas[i],k0=elegida[n],cerca=capa==0;
+  const col=cerca?CREMA:['','#9dbfb4','#7ba59e'][capa],gr=Math.max(3.4,(cerca?4.4:3.6)*esc),mal=j.r&&j.junta;
+  const v=(k,o)=>j[k]&&pantalla(j[k][0]+o,j[k][1]);
+  for(const t of PLACAS[n]||[])if(t.every(k=>j[k])){linea(t.map(k=>v(k,0)),true);x.fillStyle=cerca?'rgba(255,243,209,.55)':'rgba(23,49,60,.22)';x.fill()}
+  for(const o of c.sep?[0,c.sep]:[0])for(const [a,b,k] of BARRAS[n]){
+    let A=v(a,o),B=v(b,o),roto=false;
+    if(mal&&(a==mal||b==mal)){const q=pantalla(...(k==j.eslabon?j.r.pB:j.r.pA).map((w,z)=>z?w:w+o));if(a==mal)A=q;else B=q;roto=true}
+    if(!A||!B)continue;
+    const s=k==k0;barra(A,B,roto?ROJO:s?SEL:col,s||roto?gr*1.25:gr,(s||roto)?'#fff':INK);
+    if(cerca)zonas.push([A,B,k]);
+  }
+  if(c.sep&&j.F){ // la pata cuelga de los dos puntos altos
+    const P=v('P',0),Q=v('P',c.sep),cx=c.sep/2,F=j.F,e=sim.m.pie/2;
+    barra(P,Q,col,gr*1.1);const t=pantalla(j.P[0]+cx,j.P[1]),f=pantalla(F[0]+cx,F[1]),s=k0=='pata';
+    barra(t,f,s?SEL:col,gr*1.5,s?'#fff':INK);if(cerca)zonas.push([t,f,'pata']);
+    const y0=F[1]-SUELA,y1=F[1]+3,a=F[0]+cx-e,b=F[0]+cx+e,sp=k0=='pie';
+    poli([[a,y0],[b,y0],[b,y0+4],[b-6,y1],[a+4,y1],[a,y0+4]],sp?SEL:col,sp?'#fff':INK);
+    if(cerca)zonas.push([pantalla(a,F[1]),pantalla(b,F[1]),'pie']);circ(f,3*esc,INK);
+  }
+  const jt=Math.max(2.6,2.7*esc);
+  if(j.C)for(const o of c.sep?[0,c.sep]:[0]){if(cerca){circ(v('O',o),jt*1.5,INK)}
+    for(const q of ['A','B','C','D','E','H','K','L','T','P'])if(j[q]&&!(q=='F')){const an=GIROS[n]?.[q],s=an==k0;circ(v(q,o),s?jt*2.6:jt,s?SEL:cerca?SOM:'#5d8a84',s?'#fff':INK);if(cerca&&an)zonas.push([v(q,o),v(q,o),an])}}
+  if(!c.sep&&j.F){const f=pantalla(j.F[0],j.F[1]);circ(f,SUELA*esc,INK);circ(f,SUELA*esc*.4,cerca?AM:'#7ba59e')}
+  if(mal){const q=pantalla(...j.r.pA);x.beginPath();x.arc(q[0],q[1],13,0,TAU);traza('#fff',6);traza(ROJO,3)}
+}
+function dibuja(){
+  x.setTransform(dpr,0,0,dpr,0,0);x.lineCap=x.lineJoin='round';
+  const base=Math.max(34,Math.min(64,H*.12)),libre=H-base-(H<290?34:H<330?52:74);
+  esc=Math.max(.5,Math.min(W/276,libre/ALTO[est.cur]));piso=H-base;
+  fondo();
+  const s0=W*.465+(sim.x-camX)*esc;x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(s0,piso+3,92*esc,3.5*esc,0,0,TAU);x.fill();
+  zonas=[];const c=sim.c;
+  const capa=i=>c.patas[i].cerca?0:c.patas[i].fase<3.5?1:2,orden=c.patas.map((_,i)=>i).sort((a,b)=>capa(b)-capa(a));
+  if(sim.ultimas){orden.filter(i=>capa(i)).forEach(i=>pata(i,capa(i)));cuerpo();
+    // disco de la manivela
+    for(const o of c.sep?[0,c.sep]:[0]){const j=sim.ultimas.find((_,i)=>!capa(i));circ(pantalla(j.O[0]+o,j.O[1]),((sim.m.manivela??sim.m.m)+3)*esc,'rgba(23,49,60,.28)',INK)}
+    orden.filter(i=>!capa(i)).forEach(i=>pata(i,0))}
+  if(est.trazo)trazoDib();
+}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let mejor=26,k;
+  for(const [a,b,q] of zonas){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/l)):0,d=Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)-(l?0:5);if(d<mejor){mejor=d;k=q}}
+  if(k)elige(k,true)});
+// ---- letrero ----
+let ult='';
+function letrero(){
+  const d=diagnostico(sim),u=d.u,mm=v=>Math.round(Math.abs(v))+' mm';let t,c='',s='';
+  if(d.e=='cae')t=`Se cayó de ${Math.sin(sim.a)<0?'frente':'espaldas'}`,s='Mueve una medida y lo vuelve a intentar',c='mal';
+  else if(d.e=='atora')t=`Se atora: ${def(sim.atorada.j.eslabon)[1].toLowerCase()}`,s=`No cierra por ${Math.max(.1,hueco).toFixed(1)} mm en el peor punto de la vuelta`,c='mal';
+  else if(pausado)t='En pausa';
+  else if(d.e=='mide')t='Midiendo el paso';
+  else{
+    s=`Vaivén ${u.vaiven.toFixed(1)} mm, agarre ${u.agarre.toFixed(0)} %`;c='medio';
+    if(d.e=='camina')t=`Camina: ${mm(u.avance)} por vuelta`,c='';
+    if(d.e=='cojea')t=d.por=='vaiven'?`Cojea: sube y baja ${mm(u.vaiven)}`:d.por=='incl'?`Cojea: cabecea ${u.incl.toFixed(0)}°`:`Cojea: arrastra las patas`,s=`Avanza ${mm(u.avance)} por vuelta, agarre ${u.agarre.toFixed(0)} %`;
+    if(d.e=='patina')t='Patina: casi no avanza';
+    if(d.e=='reversa')t=`En reversa: ${mm(u.avance)} por vuelta`;
+    if(d.e=='panza')t='Arrastra la panza';
+  }
+  if(t+s+c!=ult){ult=t+s+c;if($('estado').textContent!=t)$('estado').textContent=t;$('datos').textContent=s;$('letrero').className=c}
+}
+const DT=1/2400;let antes=0,resto=0;
+function avanza(seg){resto+=seg;while(resto>=DT){sim.paso(DT,est.rpm);resto-=DT}}
+function cuadro(t){
+  const d=Math.min(.05,(t-antes)/1000||0);antes=t;
+  if(!pausado)avanza(d);
+  camX+=(sim.x+(sim.caido?0:6)-camX)*Math.min(1,d*6);
+  dibuja();letrero();requestAnimationFrame(cuadro);
+}
+pintaSup();cambia(est.cur);if(pausado)posa();requestAnimationFrame(cuadro);
+}
+</script>
+</body>
+</html>
